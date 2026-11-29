@@ -1,0 +1,193 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { Localized } from '../i18n'
+import * as M3FabMenuStories from './M3FabMenu.stories'
+
+<Meta of={M3FabMenuStories} />
+
+<Localized locale="en-US">
+
+# FAB menus
+
+FAB menus expand a floating action button into two to six related actions. `M3FabMenu` provides a web layout with `M3Menu` and a compact Expressive layout with labeled action buttons.
+
+## API
+
+| Prop or slot | Values | Default | Purpose |
+| --- | --- | --- | --- |
+| `menuLabel` | string | required | Accessible name describing the available actions. |
+| `layout` | `web`, `compact` | `web` | Choose a menu surface or a group of action buttons. |
+| `actions` | array of labels, icons, disabled flags, and handlers | `[]` | Actions for the compact layout. |
+| `closeLabel` | string | `Close menu` | Accessible name of the compact close button. |
+| `variant`, `size` | `M3FabButton` values | FAB defaults | Color and size of the trigger. |
+| `placement` | popper placement | `top-end` | Position of the web menu relative to the FAB. |
+| `open` | boolean | `false` | Initial state and a command when the prop changes. |
+| `toggle`, `update:open` | events with boolean | none | Report visibility changes; `update:open` supports `v-model:open`. |
+| `disabled` | boolean | `false` | Disable the trigger and menu. |
+| Default slot | FAB icon | add icon | Content of the trigger. |
+| `menu` slot | `({ close }) => content` | none | Web menu items; call `close()` after selecting an action. |
+
+Native FAB attributes go to the trigger. A static `open` starts the menu open but does not prevent interaction; change the prop value to command it later.
+
+### When to use
+
+Use a FAB menu when one prominent action leads to a small set of closely related choices. Keep the trigger icon-only: [Material guidelines](https://m3.material.io/components/fab-menu/guidelines) discourage opening a FAB menu from an extended FAB.
+
+### Web layout
+
+The default layout combines an `M3FabButton` with `M3Menu`. The menu opens above the FAB by default and has a recommended 4px gap from it. Set `placement` for another position; overflow handling may flip the menu when space is limited. The FAB stays in place and supports the [FAB button](?path=/docs/components-m3fabbutton--docs) sizes and color variants.
+
+### Compact Expressive layout
+
+Set `layout="compact"` and provide `actions`. Each action is a 56px high pill with a label and optional icon. The actions have 4px vertical gaps, align to the trailing edge, and scroll behind the close button when space is short. The last action sits 8px above the 56px close button, which takes the FAB's place. The trigger supports small, medium, and large FAB sizes; the close button stays 56px. `menu` and `placement` apply only to the web layout.
+
+## Accessibility semantics
+
+- Give the trigger a `menuLabel` that describes its actions. It exposes `aria-haspopup`, `aria-expanded`, and `aria-controls`.
+- In the compact layout, focus moves to the close button when opened, then through actions in visual order. Escape closes the menu and returns focus to the FAB.
+- Selecting a compact action calls `onSelect` and closes the menu. Disabled actions cannot be selected. The web layout follows the [menu keyboard model](https://m3.material.io/components/fab-menu/accessibility).
+
+Select the FAB in each example to expand its actions.
+
+### Web FAB menu
+
+<Canvas of={M3FabMenuStories.TwoActions} />
+
+### Compact FAB menu
+
+<Canvas of={M3FabMenuStories.CompactTwoActions} />
+
+## Story guide
+
+- [Two actions](?path=/story/components-m3fabmenu--two-actions)
+- [Open web menu](?path=/story/components-m3fabmenu--open)
+- [Six actions](?path=/story/components-m3fabmenu--six-actions)
+- [Menu below the FAB](?path=/story/components-m3fabmenu--below-fab)
+- [Compact, two actions](?path=/story/components-m3fabmenu--compact-two-actions)
+- [Compact, open](?path=/story/components-m3fabmenu--compact-open)
+- [Compact, six actions](?path=/story/components-m3fabmenu--compact-six-actions)
+- [Compact, large FAB](?path=/story/components-m3fabmenu--compact-large)
+- [Compact, right-to-left](?path=/story/components-m3fabmenu--compact-rtl)
+
+## Usage guidance
+
+### Keep actions related
+
+Use two to six short, distinct labels. The compact layout makes every action visible; use the web layout when the standard menu surface and its selection states suit the task.
+
+### Place the FAB near an edge
+
+Leave room for the expanded actions. A FAB near the bottom edge normally opens its menu upward; use `placement` when the web layout needs another direction.
+
+## Code example
+
+```html
+<M3FabMenu menu-label="Create content">
+  <M3Icon name="add" />
+  <template #menu="{ close }">
+    <M3MenuItem @click="close">New document</M3MenuItem>
+    <M3MenuItem @click="close">New folder</M3MenuItem>
+  </template>
+</M3FabMenu>
+```
+
+## Resources
+
+- [M3 FAB menu guidelines](https://m3.material.io/components/fab-menu/guidelines)
+- [M3 FAB menu accessibility](https://m3.material.io/components/fab-menu/accessibility)
+- [M3 FAB guidelines](https://m3.material.io/components/floating-action-button/guidelines)
+
+</Localized>
+
+<Localized locale="ru-RU">
+
+# Меню FAB
+
+Меню FAB раскрывает плавающую кнопку в набор из двух — шести связанных действий. `M3FabMenu` поддерживает web-вариант с `M3Menu` и компактный Expressive-вариант с подписанными кнопками действий.
+
+## API
+
+| Свойство или слот | Значения | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `menuLabel` | строка | обязательно | Доступное имя, описывающее действия. |
+| `layout` | `web`, `compact` | `web` | Меню на отдельной поверхности или группа кнопок действий. |
+| `actions` | массив подписей, иконок, флагов отключения и обработчиков | `[]` | Действия компактного варианта. |
+| `closeLabel` | строка | `Close menu` | Доступное имя компактной кнопки закрытия. |
+| `variant`, `size` | значения `M3FabButton` | умолчания FAB | Цвет и размер кнопки-триггера. |
+| `placement` | размещение popper | `top-end` | Положение web-меню относительно FAB. |
+| `open` | boolean | `false` | Начальное состояние и команда при изменении свойства. |
+| `toggle`, `update:open` | события с boolean | нет | Сообщают об изменении видимости; `update:open` поддерживает `v-model:open`. |
+| `disabled` | boolean | `false` | Отключает кнопку и меню. |
+| Основной слот | иконка FAB | значок добавления | Содержимое кнопки-триггера. |
+| Слот `menu` | `({ close }) => содержимое` | нет | Пункты web-меню; после выбора вызовите `close()`. |
+
+Нативные атрибуты FAB передаются кнопке. Постоянный `open` открывает меню при создании компонента, но не мешает им пользоваться; для последующего программного изменения поменяйте значение свойства.
+
+### Когда использовать
+
+Используйте меню FAB, если одно заметное действие ведёт к небольшому набору тесно связанных вариантов. Оставляйте кнопку только с иконкой: [рекомендации Material](https://m3.material.io/components/fab-menu/guidelines) не советуют открывать меню из extended FAB.
+
+### Web-вариант
+
+Стандартный вариант объединяет `M3FabButton` с `M3Menu`. По умолчанию меню открывается над FAB с рекомендуемым зазором 4 px. Для другого положения задайте `placement`; при нехватке места механизм позиционирования может перевернуть меню. FAB остаётся на месте и поддерживает размеры и цвета [плавающей кнопки](?path=/docs/components-m3fabbutton--docs).
+
+### Компактный Expressive-вариант
+
+Задайте `layout="compact"` и передайте `actions`. Каждое действие — плашка высотой 56 px с подписью и необязательной иконкой. Между действиями — 4 px; они выровнены по завершающему краю и при нехватке высоты прокручиваются за кнопкой закрытия. Последнее действие находится в 8 px над кнопкой закрытия 56 × 56 px, которая занимает место FAB. Триггер поддерживает малый, средний и крупный размеры FAB; кнопка закрытия всегда 56 px. Слот `menu` и свойство `placement` относятся только к web-варианту.
+
+## Доступность
+
+- Задайте `menuLabel`, описывающий доступные действия. Кнопка содержит `aria-haspopup`, `aria-expanded` и `aria-controls`.
+- В компактном варианте фокус при открытии переходит на кнопку закрытия, затем на действия в их видимом порядке. Escape закрывает меню и возвращает фокус на FAB.
+- Выбор компактного действия вызывает `onSelect` и закрывает меню. Отключённое действие выбрать нельзя. Web-вариант использует [клавиатурную модель меню](https://m3.material.io/components/fab-menu/accessibility).
+
+Нажмите FAB в каждом примере, чтобы раскрыть действия.
+
+### Web-меню FAB
+
+<Canvas of={M3FabMenuStories.TwoActions} />
+
+### Компактное меню FAB
+
+<Canvas of={M3FabMenuStories.CompactTwoActions} />
+
+## Примеры в Storybook
+
+- [Два действия](?path=/story/components-m3fabmenu--two-actions)
+- [Открытое web-меню](?path=/story/components-m3fabmenu--open)
+- [Шесть действий](?path=/story/components-m3fabmenu--six-actions)
+- [Меню под FAB](?path=/story/components-m3fabmenu--below-fab)
+- [Компактное, два действия](?path=/story/components-m3fabmenu--compact-two-actions)
+- [Компактное, открытое](?path=/story/components-m3fabmenu--compact-open)
+- [Компактное, шесть действий](?path=/story/components-m3fabmenu--compact-six-actions)
+- [Компактное, крупная FAB](?path=/story/components-m3fabmenu--compact-large)
+- [Компактное, справа налево](?path=/story/components-m3fabmenu--compact-rtl)
+
+## Рекомендации
+
+### Группируйте связанные действия
+
+Используйте от двух до шести коротких и различимых подписей. Компактный вариант показывает каждое действие; web-вариант подходит, когда нужны поверхность и состояния обычного меню.
+
+### Размещайте FAB рядом с краем
+
+Оставляйте место для раскрытых действий. Рядом с нижним краем меню обычно открывается вверх; если web-варианту нужно другое направление, задайте `placement`.
+
+## Пример кода
+
+```html
+<M3FabMenu menu-label="Создать содержимое">
+  <M3Icon name="add" />
+  <template #menu="{ close }">
+    <M3MenuItem @click="close">Новый документ</M3MenuItem>
+    <M3MenuItem @click="close">Новая папка</M3MenuItem>
+  </template>
+</M3FabMenu>
+```
+
+## Полезные ссылки
+
+- [Рекомендации M3 FAB menu](https://m3.material.io/components/fab-menu/guidelines)
+- [Доступность M3 FAB menu](https://m3.material.io/components/fab-menu/accessibility)
+- [Рекомендации M3 FAB](https://m3.material.io/components/floating-action-button/guidelines)
+
+</Localized>
