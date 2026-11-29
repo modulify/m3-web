@@ -1,0 +1,113 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { Localized } from '../i18n'
+import * as Stories from './M3FabMenu.stories'
+
+<Meta of={Stories} />
+
+<Localized locale="en-US">
+
+# FAB menu
+
+`M3FabMenu` offers web and compact Expressive layouts for two to six related actions. The default web layout combines an icon FAB with `M3Menu`: menu surface and states come from the standard menu, with a recommended 4px gap from the FAB.
+
+<Canvas of={Stories.TwoActions} />
+<Canvas of={Stories.Open} />
+
+## Placement and content
+
+The menu opens above the FAB by default, which suits a FAB near the bottom edge. Change `placement` when the FAB is elsewhere; overflow handling can flip the menu when space is limited. The FAB itself stays in place and can use any `M3FabButton` size or color variant. Pass only an icon as its content: [Material guidelines](https://m3.material.io/components/fab-menu/guidelines) discourage opening a FAB menu from an extended FAB.
+
+<Canvas of={Stories.SixActions} />
+<Canvas of={Stories.BelowFab} />
+
+## Compact Expressive layout
+
+Set `layout="compact"` and pass an `actions` array. Each action is a 56px high pill with a visible label and optional icon. Actions have 4px vertical gaps and align to the trailing edge. The last action sits 8px above the 56px close button, which takes the FAB's place. The action list scrolls behind that button when the viewport is short. The FAB supports its small, medium, and large sizes; the close button stays 56px.
+
+<Canvas of={Stories.CompactTwoActions} />
+<Canvas of={Stories.CompactOpen} />
+<Canvas of={Stories.CompactSixActions} />
+<Canvas of={Stories.CompactLarge} />
+<Canvas of={Stories.CompactRtl} />
+
+Focus moves to the close button when the menu opens, followed by actions in visual order. Escape closes the menu and returns focus to the FAB. An action calls its `onSelect` handler and closes the menu; disabled actions cannot be selected. The compact layout uses its own group and does not use the web `menu` prop or `placement` prop.
+
+## API
+
+| Prop | Default | Purpose |
+| --- | --- | --- |
+| `menuLabel` | required | Accessible FAB name describing the menu. |
+| `layout` | `web` | `web` menu or `compact` Expressive actions. |
+| `actions` | `[]` | Compact action labels, optional icons, disabled flags, and `onSelect` handlers. |
+| `closeLabel` | `Close menu` | Accessible name of the compact close button. |
+| `menu` | — | Web `M3MenuItem` content or a function receiving `close()`. |
+| `variant`, `size` | FAB defaults | Appearance of the trigger. |
+| `placement` | `top-end` | Web menu position relative to the FAB. |
+| `open` | `false` | Initial state and a command when the prop changes. |
+| `onToggle` | — | Reports visibility changes. |
+| `disabled` | `false` | Disables the trigger and menu. |
+
+`children` supplies the FAB icon; when omitted, the component shows an add icon. A static `open` can still be changed by clicking the FAB. To command it later, change the prop value. Native FAB attributes go to the trigger. The trigger exposes `aria-haspopup`, `aria-expanded`, and `aria-controls`. The menu follows the standard [web menu keyboard model](https://m3.material.io/components/fab-menu/accessibility).
+
+```tsx
+<M3FabMenu menuLabel="Create content" menu={({ close }) => <>
+  <M3MenuItem onClick={close}>New document</M3MenuItem>
+  <M3MenuItem onClick={close}>New folder</M3MenuItem>
+</>} />
+```
+
+</Localized>
+
+<Localized locale="ru-RU">
+
+# Меню FAB
+
+`M3FabMenu` поддерживает web и компактный Expressive-вариант для двух — шести связанных действий. Стандартный web-вариант объединяет иконочную FAB с `M3Menu`: поверхность и состояния берутся у обычного меню, рекомендуемый зазор до FAB — 4 px.
+
+<Canvas of={Stories.TwoActions} />
+<Canvas of={Stories.Open} />
+
+## Расположение и содержимое
+
+По умолчанию меню открывается над FAB, что подходит кнопке у нижнего края. Если FAB размещена иначе, задайте `placement`; при нехватке места механизм позиционирования может перевернуть меню. Сама FAB остаётся на месте и поддерживает размеры и цветовые варианты `M3FabButton`. В качестве содержимого передавайте только иконку: [рекомендации Material](https://m3.material.io/components/fab-menu/guidelines) не советуют открывать это меню из extended FAB.
+
+<Canvas of={Stories.SixActions} />
+<Canvas of={Stories.BelowFab} />
+
+## Компактный Expressive-вариант
+
+Задайте `layout="compact"` и передайте массив `actions`. Каждое действие — плашка высотой 56 px с подписью и необязательной иконкой. Между действиями — 4 px; они выровнены по завершающему краю. Последнее действие находится в 8 px над кнопкой закрытия 56 × 56 px, которая занимает место FAB. Если высоты окна не хватает, действия прокручиваются за кнопкой закрытия. Исходная FAB поддерживает малый, средний и крупный размеры; кнопка закрытия всегда 56 px.
+
+<Canvas of={Stories.CompactTwoActions} />
+<Canvas of={Stories.CompactOpen} />
+<Canvas of={Stories.CompactSixActions} />
+<Canvas of={Stories.CompactLarge} />
+<Canvas of={Stories.CompactRtl} />
+
+При открытии фокус переходит на кнопку закрытия, затем клавиатурой можно перейти к действиям в их видимом порядке. Escape закрывает меню и возвращает фокус на FAB. Выбор действия вызывает его `onSelect` и закрывает меню; отключённое действие выбрать нельзя. Компактный вариант использует собственную группу и не применяет web-props `menu` и `placement`.
+
+## API
+
+| Prop | По умолчанию | Назначение |
+| --- | --- | --- |
+| `menuLabel` | обязательно | Доступное имя FAB, описывающее меню. |
+| `layout` | `web` | Web-меню или компактные Expressive-действия. |
+| `actions` | `[]` | Подписи компактных действий, необязательные иконки, флаги отключения и обработчики `onSelect`. |
+| `closeLabel` | `Close menu` | Доступное имя компактной кнопки закрытия. |
+| `menu` | — | Пункты web-меню `M3MenuItem` или функция с `close()`. |
+| `variant`, `size` | умолчания FAB | Вид кнопки-триггера. |
+| `placement` | `top-end` | Положение web-меню относительно FAB. |
+| `open` | `false` | Начальное состояние и команда при изменении prop. |
+| `onToggle` | — | Сообщает о смене видимости. |
+| `disabled` | `false` | Отключает кнопку и меню. |
+
+`children` задаёт иконку FAB; без него отображается значок добавления. Постоянный `open` не мешает закрыть меню нажатием. Для программного изменения поменяйте значение prop. Нативные атрибуты FAB передаются триггеру. Кнопка задаёт `aria-haspopup`, `aria-expanded` и `aria-controls`; меню использует стандартную [клавиатурную модель web-меню](https://m3.material.io/components/fab-menu/accessibility).
+
+```tsx
+<M3FabMenu menuLabel="Создать содержимое" menu={({ close }) => <>
+  <M3MenuItem onClick={close}>Новый документ</M3MenuItem>
+  <M3MenuItem onClick={close}>Новая папка</M3MenuItem>
+</>} />
+```
+
+</Localized>
