@@ -3,17 +3,18 @@
         ref="root"
         :target="target"
         :shown="shown"
-        :target-triggers="targetTriggers"
-        :popper-triggers="popperTriggers"
-        :hide-on-miss-click="hideOnMissClick"
+        :target-triggers="targetTriggersActual"
+        :popper-triggers="popperTriggersActual"
+        :hide-on-miss-click="hideOnMissClickActual"
         :disabled="disabled"
-        :delay="delay"
+        :delay="delayActual"
         :detach-timeout="detachTimeout"
         :placement="placement"
         :strategy="strategy"
         :boundary="boundary"
         :container="container"
         :overflow="overflow"
+        :shift-step="8"
         :offset-main-axis="offsetMainAxis"
         :offset-cross-axis="offsetCrossAxis"
         class="m3-rich-tooltip"
@@ -80,7 +81,7 @@ import { useId } from '@/composables/id'
 
 defineOptions({ inheritAttrs: false })
 
-defineProps({
+const props = defineProps({
   target: {
     type: [Function, Object] as PropType<(() => Element | null) | Ref<Element | null>>,
     required: true,
@@ -89,13 +90,18 @@ defineProps({
   targetTriggers: {
     type: [Array, Object] as PropType<Trigger[] | TriggerSchema>,
     validator: isTriggerOptions,
-    default: (): Trigger[] => ['click'],
+    default: undefined,
   },
 
   popperTriggers: {
     type: [Array, Object] as PropType<Trigger[] | TriggerSchema>,
     validator: isTriggerOptions,
-    default: (): Trigger[] => [],
+    default: undefined,
+  },
+
+  persistent: {
+    type: Boolean,
+    default: false,
   },
 
   shown: {
@@ -104,14 +110,14 @@ defineProps({
   },
 
   hideOnMissClick: {
-    type: Boolean,
-    default: false,
+    type: Boolean as PropType<boolean | null>,
+    default: null,
   },
 
   placement: {
     type: String as PropType<Placement>,
     validator: isPlacement,
-    default: 'bottom' as Placement,
+    default: 'bottom-start' as Placement,
   },
 
   strategy: {
@@ -152,7 +158,7 @@ defineProps({
   delay: {
     type: [Number, String, Object] as PropType<number | string | Delay>,
     validator: isDelay,
-    default: () => ({ hide: 150 }),
+    default: undefined,
   },
 
   disabled: {
@@ -171,6 +177,14 @@ const attrs = useAttrs()
 const slots = useSlots()
 const root = ref<M3PopperInstance | null>(null)
 const headingId = useId('m3-rich-tooltip-heading')
+const targetTriggersActual = computed<Trigger[] | TriggerSchema>(() => props.targetTriggers ?? (
+  props.persistent ? ['click'] : ['hover', 'focus', 'hold']
+))
+const popperTriggersActual = computed<Trigger[] | TriggerSchema>(() => props.popperTriggers ?? (
+  props.persistent ? [] : ['hover', 'focus']
+))
+const hideOnMissClickActual = computed(() => props.hideOnMissClick ?? props.persistent)
+const delayActual = computed(() => props.delay ?? (props.persistent ? 0 : { hide: 1500 }))
 
 const rootAttrs = computed(() => {
   const role = attrs.role ?? ('footer' in slots ? 'dialog' : 'tooltip')

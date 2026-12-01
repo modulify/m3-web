@@ -7,7 +7,7 @@
         <M3RichTooltip
             :id="uid + '-tooltip'"
             :target="() => target"
-            hide-on-miss-click
+            persistent
         >
             <template #heading>
                 {{ text.heading }}

@@ -1,13 +1,16 @@
 <template>
-    <span ref="target" class="d-inline-block">
-        <M3Button :aria-describedby="uid + '-tooltip'" appearance="text">
+    <span>
+        <M3Button
+            ref="target"
+            :aria-describedby="uid + '-tooltip'"
+            appearance="text"
+        >
             {{ text.trigger }}
         </M3Button>
 
         <M3RichTooltip
             :id="uid + '-tooltip'"
-            :target="() => target"
-            hide-on-miss-click
+            :target="() => target?.el ?? null"
         >
             <template #heading>
                 {{ text.heading }}
@@ -49,5 +52,5 @@ const text = localize(props.locale, {
 })
 
 const uid = useId()
-const target = ref<HTMLElement | null>(null)
+const target = ref<{ el: HTMLElement | null } | null>(null)
 </script>
