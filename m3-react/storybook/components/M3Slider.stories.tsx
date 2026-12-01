@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 
 import { useEffect, useState } from 'react'
 
+import { M3Icon } from '@/components/icon'
 import { M3Slider } from '@/components/slider'
 
 import { localize } from '../i18n'
@@ -14,17 +15,17 @@ const M3SliderStory = ({
   ...args
 }: M3SliderProps) => {
   const [value, setValue] = useState<M3SliderValue>(
-    args.type === 'single' ? 50 : [25, 75]
+    args.type === 'range' ? [25, 75] : args.type === 'centered' ? -25 : 50
   )
 
   useEffect(() => {
-    setValue(args.type === 'single' ? 50 : [25, 75])
+    setValue(args.type === 'range' ? [25, 75] : args.type === 'centered' ? -25 : 50)
   }, [args.type])
 
   return (
     <M3Slider
       value={value}
-      style={{ width: '320px' }}
+      style={args.orientation === 'vertical' ? { height: 240 } : { width: 320 }}
       {...args}
       onUpdate={(value) => setValue(value)}
     />
@@ -46,17 +47,17 @@ const meta = {
   args: {
     type: 'single',
     step: 0,
-    ariaHandleMax: {
-      label: 'Maximum',
-    },
-    ariaHandleMin: {
-      label: 'Minimum',
-    },
   },
 
   render: (args, { globals }) => {
     const text = localize(globals.locale, { 'en-US': { maximum: 'Maximum', minimum: 'Minimum' }, 'ru-RU': { maximum: 'Максимум', minimum: 'Минимум' } })
-    return <M3SliderStory {...{ ...args, ariaHandleMax: { label: text.maximum }, ariaHandleMin: { label: text.minimum } }} />
+    const bindings = {
+      ...args,
+      ariaHandleMax: args.type === 'range' ? { label: text.maximum } : args.ariaHandleMax,
+      ariaHandleMin: args.type === 'range' ? { label: text.minimum } : args.ariaHandleMin,
+    }
+
+    return <M3SliderStory {...bindings} />
   },
 
   parameters: {
@@ -74,7 +75,6 @@ export const Single: Story = {
     ariaHandle: {
       label: 'Value',
     },
-    ariaHandleMax: {},
   },
 }
 
@@ -89,14 +89,75 @@ export const Range: Story = {
   },
 }
 
+export const Centered: Story = {
+  args: {
+    type: 'centered',
+    min: -50,
+    max: 50,
+    ariaHandle: { label: 'Balance' },
+  },
+}
+
+export const Vertical: Story = {
+  args: {
+    type: 'single',
+    orientation: 'vertical',
+    ariaHandle: { label: 'Level' },
+  },
+}
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 24 }}>
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
+        <M3SliderStory
+          key={size}
+          {...{
+            ...args,
+            size,
+            ariaHandle: { label: size },
+          }}
+        />
+      ))}
+    </div>
+  ),
+}
+
+export const InsetIcon: Story = {
+  render: (args) => (
+    <M3SliderStory
+      {...{
+        ...args,
+        size: 'md',
+        insetIcon: <M3Icon name="volume_up" />,
+        ariaHandle: { label: 'Volume' },
+      }}
+    />
+  ),
+}
+
+export const ValueIndicator: Story = {
+  args: {
+    type: 'range',
+    valueIndicator: true,
+  },
+}
+
+export const WithoutStops: Story = {
+  args: {
+    stopIndicators: 'none',
+    ariaHandle: { label: 'Volume' },
+  },
+}
+
 export const DiscreteSingle: Story = {
   args: {
     type: 'single',
     step: 10,
+    stopIndicators: 'all',
     ariaHandle: {
       label: 'Volume',
     },
-    ariaHandleMax: {},
   },
 }
 
