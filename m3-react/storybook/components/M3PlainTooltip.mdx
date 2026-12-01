@@ -1,0 +1,41 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { Localized } from '../i18n'
+import * as M3PlainTooltipStories from './M3PlainTooltip.stories'
+
+<Meta of={M3PlainTooltipStories} />
+
+<Localized locale="en-US">
+
+# Plain tooltip
+
+Plain tooltips briefly describe controls without visible labels, especially icon buttons. Use `M3PlainTooltip` with an element as its `target` and a text child. The tooltip appears on hover, keyboard focus, or a long touch press, and closes 1.5 seconds after leaving the target.
+
+The default position is 4 dp above the target. Set `placement="bottom"` for an app bar control, or `offsetMainAxis={8}` when the target has no visible boundary.
+
+The component adds its ID to the target's `aria-describedby` and restores the existing references on unmount. Give icon buttons an accessible name independently of the tooltip.
+
+<Canvas of={M3PlainTooltipStories.Basic} />
+
+## Resources
+
+- [M3 Tooltips guidelines](https://m3.material.io/components/tooltips/guidelines)
+
+</Localized>
+
+<Localized locale="ru-RU">
+
+# Обычная подсказка
+
+Обычная подсказка кратко описывает элемент без видимой подписи, прежде всего иконочную кнопку. Передайте элемент в `target`, а текст — дочерним содержимым `M3PlainTooltip`. Подсказка появляется при наведении, фокусе с клавиатуры и долгом нажатии. После ухода с элемента она закрывается через 1,5 секунды.
+
+По умолчанию подсказка расположена на 4 dp выше элемента. Для кнопки панели приложения задайте `placement="bottom"`, а при отсутствии видимой границы у цели — `offsetMainAxis={8}`.
+
+Компонент добавляет свой ID к `aria-describedby` цели и восстанавливает прежние ссылки при удалении. Иконочной кнопке нужно отдельное доступное имя.
+
+<Canvas of={M3PlainTooltipStories.Basic} />
+
+## Источники
+
+- [Рекомендации M3 Tooltips](https://m3.material.io/components/tooltips/guidelines)
+
+</Localized>

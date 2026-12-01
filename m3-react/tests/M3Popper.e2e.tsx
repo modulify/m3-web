@@ -214,6 +214,41 @@ describe('m3-react/popper e2e', () => {
     })
   })
 
+  test('shifts a popper near the viewport edge in configured steps', async () => {
+    target = document.createElement('button')
+    target.style.position = 'fixed'
+    target.style.left = `${window.innerWidth - 62}px`
+    target.style.top = '70px'
+    target.style.width = '40px'
+    document.body.append(target)
+
+    const mounted = render(
+      <M3Popper
+        target={target}
+        shown={true}
+        placement="bottom-start"
+        overflow={['shift']}
+        shiftStep={8}
+        detachTimeout={null}
+      >
+        <div style={{ width: 312 }}>Popper content</div>
+      </M3Popper>
+    )
+    unmount = mounted.unmount
+
+    const { positioner } = await waitForPopper()
+
+    await waitFor(() => {
+      const targetLeft = target!.getBoundingClientRect().left
+      const positionerBox = positioner.getBoundingClientRect()
+      const shift = Math.round(targetLeft - positionerBox.left)
+
+      expect(shift).toBeGreaterThan(0)
+      expect(shift % 8).toBe(0)
+      expect(positionerBox.right).toBeLessThanOrEqual(window.innerWidth - 12)
+    })
+  })
+
   test('does not capture pointer events after hiding while still attached', async () => {
     target = document.createElement('button')
     document.body.append(target)

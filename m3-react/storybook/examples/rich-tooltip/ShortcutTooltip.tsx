@@ -1,8 +1,9 @@
 import type { FC } from 'react'
+import type { M3ButtonExposed } from '@/components/button'
 
 import type { StorybookLocale } from '../../i18n'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { M3Button } from '@/components/button'
 import { M3RichTooltip } from '@/components/rich-tooltip'
@@ -11,6 +12,9 @@ import { localize } from '../../i18n'
 
 const ShortcutTooltip: FC<{ locale: StorybookLocale }> = ({ locale }) => {
   const [target, setTarget] = useState<HTMLElement | null>(null)
+  const attachTarget = useCallback((button: M3ButtonExposed | null) => {
+    setTarget(button?.el ?? null)
+  }, [])
   const tooltipId = 'shortcut-tooltip-description'
   const text = localize(locale, {
     'en-US': {
@@ -30,13 +34,15 @@ const ShortcutTooltip: FC<{ locale: StorybookLocale }> = ({ locale }) => {
 
   return (
     <>
-      <span ref={setTarget} style={{ display: 'inline-block' }}>
-        <M3Button appearance="text" aria-describedby={tooltipId}>
-          {text.trigger}
-        </M3Button>
-      </span>
+      <M3Button
+        ref={attachTarget}
+        appearance="text"
+        aria-describedby={tooltipId}
+      >
+        {text.trigger}
+      </M3Button>
 
-      <M3RichTooltip id={tooltipId} target={target} hideOnMissClick={true}>
+      <M3RichTooltip id={tooltipId} target={target}>
         <M3RichTooltip.Heading>
           {text.heading}
         </M3RichTooltip.Heading>

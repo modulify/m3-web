@@ -26,6 +26,7 @@ export interface M3PopperProps extends Omit<HTMLAttributes<HTMLElement>, 'onTogg
   container?: string | HTMLElement;
   offsetMainAxis?: number | string;
   offsetCrossAxis?: number | string;
+  shiftStep?: number;
   overflow?: OverflowBehavior[]
   delay?: number | string | Delay;
   disabled?: boolean;
