@@ -113,6 +113,103 @@ describe('popper trigger listener', () => {
     expect(listener.triggers).toEqual({ show: [], hide: ['focus'] })
     expect(listener.target).toBeNull()
   })
+
+  test('shows only after a touch hold and cancels a short or moving touch', () => {
+    vi.useFakeTimers()
+
+    try {
+      const target = new EventTarget()
+      const show = vi.fn()
+      const hide = vi.fn()
+      const listener = new Listener(show, hide)
+      listener.start(target, ['hold'])
+
+      target.dispatchEvent(new Event('touchstart'))
+      vi.advanceTimersByTime(300)
+      target.dispatchEvent(new Event('touchend'))
+      vi.advanceTimersByTime(300)
+      expect(show).not.toHaveBeenCalled()
+
+      target.dispatchEvent(new Event('touchstart'))
+      target.dispatchEvent(new Event('touchmove'))
+      vi.advanceTimersByTime(500)
+      expect(show).not.toHaveBeenCalled()
+
+      target.dispatchEvent(new Event('touchstart'))
+      vi.advanceTimersByTime(500)
+      expect(show).toHaveBeenCalledOnce()
+
+      target.dispatchEvent(new Event('touchend'))
+      expect(hide).toHaveBeenCalledOnce()
+
+      const click = new Event('click', { cancelable: true })
+      target.dispatchEvent(click)
+      expect(click.defaultPrevented).toBe(true)
+
+      const nextClick = new Event('click', { cancelable: true })
+      target.dispatchEvent(nextClick)
+      expect(nextClick.defaultPrevented).toBe(false)
+
+      target.dispatchEvent(new Event('touchstart'))
+      vi.advanceTimersByTime(500)
+      target.dispatchEvent(new Event('touchcancel'))
+      expect(hide).toHaveBeenCalledTimes(2)
+
+      listener.stop()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  test('can show a held tooltip without hiding it on release', () => {
+    vi.useFakeTimers()
+
+    try {
+      const target = new EventTarget()
+      const show = vi.fn()
+      const hide = vi.fn()
+      const listener = new Listener(show, hide)
+      listener.start(target, { show: ['hold'] })
+
+      target.dispatchEvent(new Event('touchstart'))
+      vi.advanceTimersByTime(500)
+      target.dispatchEvent(new Event('touchend'))
+
+      expect(show).toHaveBeenCalledOnce()
+      expect(hide).not.toHaveBeenCalled()
+
+      listener.stop()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  test('keeps a focused tooltip open when the pointer leaves its target', () => {
+    const target = new EventTarget()
+    const show = vi.fn()
+    const hide = vi.fn()
+    const listener = new Listener(show, hide)
+    listener.start(target, ['hover', 'focus'])
+
+    target.dispatchEvent(new Event('focus'))
+    target.dispatchEvent(new Event('mouseenter'))
+    target.dispatchEvent(new Event('mouseleave'))
+    expect(hide).not.toHaveBeenCalled()
+
+    target.dispatchEvent(new Event('blur'))
+    expect(hide).toHaveBeenCalledOnce()
+
+    hide.mockClear()
+    target.dispatchEvent(new Event('mouseenter'))
+    target.dispatchEvent(new Event('focus'))
+    target.dispatchEvent(new Event('blur'))
+    expect(hide).not.toHaveBeenCalled()
+
+    target.dispatchEvent(new Event('mouseleave'))
+    expect(hide).toHaveBeenCalledOnce()
+
+    listener.stop()
+  })
 })
 
 describe('popper closer', () => {

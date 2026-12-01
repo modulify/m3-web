@@ -41,7 +41,7 @@ export const isPlacement: Predicate<Placement> = isOneOf<Placement>([
   'bottom-end',
 ])
 
-export const isTrigger: Predicate<Trigger> = isOneOf<Trigger>(['hover', 'focus', 'click', 'touch'])
+export const isTrigger: Predicate<Trigger> = isOneOf<Trigger>(['hover', 'focus', 'click', 'touch', 'hold'])
 export const isTriggerOptions: Predicate<Trigger[] | TriggerSchema> = Or(isArrayOf(isTrigger), isShape({
   show: [isArrayOf(isTrigger), false],
   hide: [isArrayOf(isTrigger), false],
