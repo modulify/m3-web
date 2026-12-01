@@ -14,6 +14,7 @@ import { toClassName } from '@/utils/styling'
 
 export interface M3RichTooltipProps extends Omit<M3PopperProps, 'ref'> {
   ref?: Ref<M3RichTooltipExposed>;
+  persistent?: boolean;
 }
 
 export interface M3RichTooltipExposed extends M3RichTooltipMethods, ElementReference<HTMLDivElement> {}
@@ -25,7 +26,13 @@ const Footer = defineSlot('M3RichTooltip.Footer')
 
 export default defineComponent(function M3RichTooltip({
   ref: _ref,
-  delay = { hide: 150 },
+  persistent = false,
+  targetTriggers = persistent ? ['click'] : ['hover', 'focus', 'hold'],
+  popperTriggers = persistent ? [] : ['hover', 'focus'],
+  hideOnMissClick = persistent,
+  delay = persistent ? 0 : { hide: 1500 },
+  placement = 'bottom-start',
+  offsetMainAxis = 8,
   overflow = ['flip', 'shift', 'hide'],
   className = '',
   children = [],
@@ -63,8 +70,14 @@ export default defineComponent(function M3RichTooltip({
   return (
     <M3Popper
       ref={popper}
+      targetTriggers={targetTriggers}
+      popperTriggers={popperTriggers}
+      hideOnMissClick={hideOnMissClick}
       delay={delay}
+      placement={placement}
+      offsetMainAxis={offsetMainAxis}
       overflow={overflow}
+      shiftStep={8}
       className={toClassName(['m3-rich-tooltip', className])}
       role={role}
       aria-label={ariaLabel}

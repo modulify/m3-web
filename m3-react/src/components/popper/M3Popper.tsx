@@ -48,6 +48,7 @@ export default defineComponent(function M3Popper({
   container,
   offsetMainAxis = 0,
   offsetCrossAxis = 0,
+  shiftStep = 0,
   overflow = [],
   delay = 0,
   disabled = false,
@@ -156,6 +157,7 @@ export default defineComponent(function M3Popper({
     overflow,
     offsetMainAxis: Number(offsetMainAxis),
     offsetCrossAxis: Number(offsetCrossAxis),
+    shiftStep,
   }), [
     placement,
     strategy,
@@ -163,6 +165,7 @@ export default defineComponent(function M3Popper({
     overflow,
     offsetMainAxis,
     offsetCrossAxis,
+    shiftStep,
   ])
 
   const adjustDo = useCallback(async () => {
