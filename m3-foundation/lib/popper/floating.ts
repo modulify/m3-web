@@ -31,7 +31,24 @@ const computeMiddleware = (options: Required<FloatingOptions>) => {
   }
 
   if (options.overflow.includes('shift')) {
-    middleware.push(shift({ boundary: options.boundary, padding: 12 }))
+    const shifting = shift({ boundary: options.boundary, padding: 12 })
+
+    middleware.push(options.shiftStep > 0 ? {
+      ...shifting,
+      async fn (state) {
+        const result = await shifting.fn(state)
+        const round = (coordinate: number, shifted: number) => {
+          const distance = shifted - coordinate
+          return coordinate + Math.sign(distance) * Math.ceil(Math.abs(distance) / options.shiftStep) * options.shiftStep
+        }
+
+        return {
+          ...result,
+          x: round(state.x, result.x!),
+          y: round(state.y, result.y!),
+        }
+      },
+    } : shifting)
   }
 
   if (options.overflow.includes('hide')) {
