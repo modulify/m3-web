@@ -9,6 +9,7 @@ export type Definition = PopperOptions & {
 }
 
 export type Entry = {
+  id: string;
   content: ContentToRender | null;
   options: Omit<Definition, 'content'>;
 }

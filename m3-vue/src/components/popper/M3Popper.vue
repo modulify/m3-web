@@ -135,6 +135,11 @@ const props = defineProps({
     default: 0,
   },
 
+  shiftStep: {
+    type: Number,
+    default: 0,
+  },
+
   overflow: {
     type: Array as PropType<OverflowBehavior[]>,
     validator: isOverflowBehavior,
@@ -187,6 +192,7 @@ const positioning = computed(() => ({
   overflow: props.overflow,
   offsetMainAxis: Number(props.offsetMainAxis),
   offsetCrossAxis: Number(props.offsetCrossAxis),
+  shiftStep: props.shiftStep,
 }))
 
 const state = reactive({
