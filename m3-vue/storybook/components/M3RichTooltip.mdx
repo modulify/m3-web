@@ -26,7 +26,7 @@ Rich tooltips should stay short, contextual, and secondary:
 
 ### Behavior
 
-The tooltip should remain attached to its trigger context and disappear when the user leaves that context. It should not become the only place where essential task information lives.
+By default, a rich tooltip is transient: hover, focus, or a long touch press opens it, and leaving the target and tooltip closes it after 1.5 seconds. Set `persistent` for a click-open tooltip with actions; clicking elsewhere closes it. Do not use persistent tooltips on icon buttons. The default position is below and aligned to the start of its target, with an 8 dp gap; it shifts in 8 dp steps to stay on screen.
 
 ## Accessibility semantics
 
@@ -111,7 +111,7 @@ The stories in this workspace keep the payload deliberately compact so the toolt
 
 ### Поведение
 
-Подсказка должна сохранять связь со своим триггером и исчезать при выходе из контекста. Не размещайте только в ней обязательную для задачи информацию.
+По умолчанию расширенная подсказка временная: она открывается при наведении, фокусе или долгом нажатии и закрывается через 1,5 секунды после ухода с цели и подсказки. Для подсказки с действиями задайте `persistent`: она откроется по нажатию и закроется по нажатию вне её. Не используйте постоянную подсказку на иконочной кнопке. По умолчанию она расположена снизу по начальному краю цели с отступом 8 dp; при нехватке места подсказка сдвигается шагами по 8 dp.
 
 ## Доступность
 
