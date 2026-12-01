@@ -39,7 +39,7 @@ const SelectionTooltip: FC<{ locale: StorybookLocale }> = ({ locale }) => {
         </M3Button>
       </span>
 
-      <M3RichTooltip id={tooltipId} target={target} hideOnMissClick={true}>
+      <M3RichTooltip id={tooltipId} target={target} persistent>
         <M3RichTooltip.Heading>
           {text.heading}
         </M3RichTooltip.Heading>
