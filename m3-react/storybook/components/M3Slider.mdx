@@ -16,10 +16,18 @@ Sliders let users select a value or bounded range with direct manipulation. Mate
 
 Use `M3Slider` for ranges such as volume, intensity, zoom, or budget bounds. If users need precise text entry or long discrete lists, a text field or select is often clearer.
 
-### Single vs range
+### Forms and orientation
 
-- single slider for one value
-- range slider when users define lower and upper bounds together
+- `type="single"` selects one value from minimum to maximum.
+- `type="centered"` fills from zero toward a positive or negative value; set `min < 0 < max`.
+- `type="range"` uses two handles for lower and upper bounds.
+- `orientation="vertical"` puts the minimum at the bottom. Prefer a horizontal range slider when both bounds must be adjusted.
+
+### Sizes and optional anatomy
+
+The default `xs` size uses a 16 px track. `sm`, `md`, `lg`, and `xl` use 24, 40, 56, and 96 px tracks respectively. The visible handle is 4 px wide and contracts to 2 px while focused or pressed. `insetIcon` places an icon inside a `single` slider of size `md`, `lg`, or `xl` and moves it to the inactive segment when the active one is too short. `valueIndicator` shows a value bubble only while its handle is pressed or dragged. `stopIndicators` controls the visible marks: `ends` (default) shows the endpoints, `all` adds intermediate step marks, and `none` hides every mark. The `step` behavior is independent of this setting.
+
+The value bubble keeps its circular shape and truncates long numbers with an ellipsis. The handle retains the full accessible value; show the exact value nearby when users need to read every digit. Material 3 does not prescribe a formatting rule for long slider values.
 
 ### Range communication
 
@@ -29,19 +37,27 @@ Range sliders work best when both handles affect the same conceptual value space
 
 - Each slider handle must have an accessible name (`ariaHandle`, `ariaHandleMin`, `ariaHandleMax`).
 - Keep numeric ranges and steps predictable and documented for users.
-- Support keyboard adjustments (Arrow, Home, End) for all handles.
+- Arrow keys follow orientation and text direction; Home and End select the bounds. Holding Space with an arrow selects a larger increment on continuous sliders.
 
 ## Story guide
 
 - [Single](?path=/story/components-m3slider--single)
+- [Centered](?path=/story/components-m3slider--centered)
 - [Range](?path=/story/components-m3slider--range)
+- [Vertical](?path=/story/components-m3slider--vertical)
+- [Sizes](?path=/story/components-m3slider--sizes)
+- [Inset icon](?path=/story/components-m3slider--inset-icon)
+- [Value indicator](?path=/story/components-m3slider--value-indicator)
+- [Without stops](?path=/story/components-m3slider--without-stops)
 - [Discrete Single](?path=/story/components-m3slider--discrete-single)
 - [Disabled Range](?path=/story/components-m3slider--disabled-range)
 
 ## Demo
 
 <Canvas of={M3SliderStories.Single} />
+<Canvas of={M3SliderStories.Centered} />
 <Canvas of={M3SliderStories.Range} />
+<Canvas of={M3SliderStories.Sizes} />
 <Canvas of={M3SliderStories.DiscreteSingle} />
 
 ## Usage guidance
@@ -75,10 +91,18 @@ If the task depends on precise numeric values, provide an exact-input companion 
 
 Используйте `M3Slider` для громкости, интенсивности, масштаба или границ бюджета. Для точного ввода и длинных дискретных списков понятнее текстовое поле или select.
 
-### Одно значение и диапазон
+### Формы и ориентация
 
-- single slider для одного значения
-- range slider для нижней и верхней границы
+- `type="single"` выбирает одно значение между минимумом и максимумом.
+- `type="centered"` заполняет трек от нуля в сторону положительного или отрицательного значения; задайте `min < 0 < max`.
+- `type="range"` задаёт нижнюю и верхнюю границы двумя ручками.
+- `orientation="vertical"` размещает минимум снизу. Для диапазона предпочтительна горизонтальная ориентация.
+
+### Размеры и дополнительные элементы
+
+По умолчанию используется размер `xs` с толщиной трека 16 px. Размеры `sm`, `md`, `lg` и `xl` задают соответственно 24, 40, 56 и 96 px. Видимая ручка имеет ширину 4 px и сужается до 2 px в фокусе или при нажатии. `insetIcon` помещает иконку внутрь обычного слайдера размера `md`, `lg` или `xl`; когда активный участок короткий, иконка переходит в неактивный. `valueIndicator` показывает значение только при нажатии или перетаскивании конкретной ручки. `stopIndicators` управляет маркерами: `ends` (по умолчанию) показывает крайние, `all` добавляет промежуточные маркеры шага, `none` скрывает все. Шаг работает независимо от этого свойства.
+
+Подпись сохраняет круглую форму и сокращает длинное число многоточием. Полное значение доступно у ручки; если пользователю нужно прочитать все цифры, покажите точное значение рядом. Material 3 не задаёт правило форматирования длинных значений слайдера.
 
 Обе ручки диапазона должны относиться к одной шкале, а минимум и максимум — быть понятны без дополнительных догадок.
 
@@ -86,19 +110,27 @@ If the task depends on precise numeric values, provide an exact-input companion 
 
 - Задайте каждой ручке имя через `ariaHandle`, `ariaHandleMin` и `ariaHandleMax`.
 - Делайте диапазоны и шаги предсказуемыми.
-- Поддерживайте клавиши Arrow, Home и End для всех ручек.
+- Стрелки учитывают ориентацию и направление текста; Home и End задают границы. Space вместе со стрелкой увеличивает шаг непрерывного слайдера.
 
 ## Примеры в Storybook
 
 - [Одно значение](?path=/story/components-m3slider--single)
+- [Центрированный](?path=/story/components-m3slider--centered)
 - [Диапазон](?path=/story/components-m3slider--range)
+- [Вертикальный](?path=/story/components-m3slider--vertical)
+- [Размеры](?path=/story/components-m3slider--sizes)
+- [Иконка внутри трека](?path=/story/components-m3slider--inset-icon)
+- [Индикатор значения](?path=/story/components-m3slider--value-indicator)
+- [Без маркеров](?path=/story/components-m3slider--without-stops)
 - [Дискретное значение](?path=/story/components-m3slider--discrete-single)
 - [Недоступный диапазон](?path=/story/components-m3slider--disabled-range)
 
 ## Демонстрация
 
 <Canvas of={M3SliderStories.Single} />
+<Canvas of={M3SliderStories.Centered} />
 <Canvas of={M3SliderStories.Range} />
+<Canvas of={M3SliderStories.Sizes} />
 <Canvas of={M3SliderStories.DiscreteSingle} />
 
 ## Рекомендации
