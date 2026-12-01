@@ -1,7 +1,7 @@
 @use '../../basics/shape' as m3-shape;
 @use '../../basics/typography' as m3-typography;
 
-.m3-plane-tooltip {
+.m3-plain-tooltip {
   min-block-size: 24px;
   padding: 4px 8px;
   background: var(--m3-sys-inverse-surface);

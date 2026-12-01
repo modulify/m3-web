@@ -9,7 +9,7 @@ export type OverflowBehavior = 'flip' | 'shift' | 'hide'
 
 export type { Placement }
 
-export type Trigger = 'hover' | 'focus' | 'click' | 'touch'
+export type Trigger = 'hover' | 'focus' | 'click' | 'touch' | 'hold'
 export type TriggerSchema = {
   show?: Trigger[],
   hide?: Trigger[],
@@ -25,6 +25,7 @@ export type FloatingOptions = {
   offsetMainAxis?: number | string;
   /** number or numeric string (for templates) */
   offsetCrossAxis?: number | string;
+  shiftStep?: number;
   overflow?: OverflowBehavior[];
 }
 
