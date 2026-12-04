@@ -28,7 +28,7 @@
 
         <M3Navigation
             alignment="top"
-            appearance="rail"
+            appearance="auto"
             class="surface-dialog-chain__nav"
         >
             <M3NavigationTab
@@ -347,7 +347,9 @@ async function closeFrom(level: number) {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
+
 .surface-dialog-chain {
     --surface-scene-bg-0: var(--m3-sys-surface, var(--md-sys-color-surface, #fef7ff));
     --surface-scene-bg-1: var(--m3-sys-surface-container-low, var(--md-sys-color-surface-container-low, #f7f2fa));
@@ -371,23 +373,23 @@ async function closeFrom(level: number) {
 
 .surface-dialog-chain__topbar-content strong {
     display: block;
-    font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.label-large;
 }
 
 .surface-dialog-chain__topbar-content p {
     margin-block: 4px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
     opacity: 0.82;
 }
 
 .surface-dialog-chain__body {
     display: flex;
-    block-size: calc(100vh - 72px);
-    padding-inline-start: var(--m3-navigation-rail-width, 80px);
+    block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+    padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-:global(.surface-dialog-chain__nav.m3-navigation) {
+:global(.surface-dialog-chain__nav.m3-navigation:not(.m3-navigation_bar)) {
     inset-block-start: 72px;
     block-size: calc(100vh - 72px);
 }
@@ -409,12 +411,12 @@ async function closeFrom(level: number) {
 .surface-dialog-chain__workspace h4 {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 .surface-dialog-chain__workspace p {
     margin: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 .surface-dialog-chain__canvas {
@@ -453,13 +455,13 @@ async function closeFrom(level: number) {
 
 :global(.surface-dialog-chain__dialog-head h3) {
     margin: 0;
-    font: 700 18px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-large;
 }
 
 :global(.surface-dialog-chain__dialog p) {
     margin-block: 8px 0;
     margin-inline: 0;
-    font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-medium;
 }
 
 :global(.surface-dialog-chain__dialog-actions) {
@@ -467,5 +469,10 @@ async function closeFrom(level: number) {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+@media (max-width: 600px) {
+    .surface-dialog-chain__topbar-content p {
+        display: none;
+    }
 }
 </style>

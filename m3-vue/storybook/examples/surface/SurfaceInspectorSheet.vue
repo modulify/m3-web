@@ -2,7 +2,6 @@
     <div class="surface-inspector-sheet">
         <M3SurfacePanel
             :fill-height="false"
-            :height="84"
             :rounding="24"
             :elevation="0"
             class="surface-inspector-sheet__topbar"
@@ -48,6 +47,7 @@
             :rounding-top-right="0"
             :rounding-bottom-right="0"
             :elevation="2"
+            max-width="100vw"
             mode="modal"
             anchor="end"
             overflow="auto"
@@ -62,7 +62,7 @@
                 </div>
 
                 <div class="m3-side-sheet__affordance">
-                    <M3Button appearance="standard" width="medium" @click="opened = false">
+                    <M3Button :aria-label="text.dismiss" appearance="standard" width="medium" @click="opened = false">
                         <M3Icon name="close" />
                     </M3Button>
                 </div>
@@ -165,7 +165,9 @@ const notes = ref(text.notesValue)
 const opened = ref(false)
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
+
 .surface-inspector-sheet {
     min-block-size: 100vh;
     padding: 24px;
@@ -179,25 +181,35 @@ const opened = ref(false)
     padding: 18px;
 }
 
+.surface-inspector-sheet__topbar {
+    min-block-size: 84px;
+}
+
 .surface-inspector-sheet__topbar-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+
+    @media (max-width: 600px) {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
 }
 
 .surface-inspector-sheet__topbar-content strong {
     display: block;
     margin-block-end: 6px;
+    @include m3-typography.title-small;
 }
 
 .surface-inspector-sheet__topbar-content p,
 .surface-inspector-sheet__panel p,
 .surface-inspector-sheet__sheet p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.45;
-    opacity: 0.82;
+    color: var(--m3-sys-on-surface-variant);
+    @include m3-typography.body-medium;
 }
 
 .surface-inspector-sheet__grid {
@@ -205,12 +217,17 @@ const opened = ref(false)
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-block-start: 16px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
 }
 
 .surface-inspector-sheet__panel h3,
 .surface-inspector-sheet__sheet h3 {
     margin-block: 0 8px;
     margin-inline: 0;
+    @include m3-typography.title-large;
 }
 
 .surface-inspector-sheet__form {

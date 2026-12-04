@@ -298,6 +298,7 @@ const overlayActive = computed(() => busy.value || expanded.value)
 
 <style lang="scss" scoped>
 @use '@modulify/m3-foundation/assets/stylesheets/basics/motion' as m3-motion;
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
 
 .surface-card-page {
     --surface-scene-bg-0: var(--m3-sys-surface, var(--md-sys-color-surface, #fef7ff));
@@ -330,29 +331,23 @@ const overlayActive = computed(() => busy.value || expanded.value)
 
 .surface-card-page__topbar-content strong {
     display: block;
-    font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.label-large;
 }
 
 .surface-card-page__topbar-content p {
     margin-block: 4px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
     opacity: 0.8;
 }
 
 .surface-card-page__body {
     display: flex;
-    block-size: calc(100vh - 72px);
-    padding-inline-start: var(--m3-navigation-rail-width, 80px);
+    block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+    padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-    .surface-card-page__body {
-        padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-    }
-}
-
-:global(.surface-card-page__nav.m3-navigation) {
+:global(.surface-card-page__nav.m3-navigation:not(.m3-navigation_bar)) {
     inset-block-start: 72px;
     block-size: calc(100vh - 72px);
 }
@@ -374,12 +369,12 @@ const overlayActive = computed(() => busy.value || expanded.value)
 .surface-card-page__header-card h3 {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 .surface-card-page__header-card p {
     margin: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 .surface-card-page__canvas {
@@ -406,7 +401,7 @@ const overlayActive = computed(() => busy.value || expanded.value)
 .surface-card-page__grid p {
     margin-block: 6px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 .surface-card-page__origin-slot {
@@ -469,13 +464,26 @@ const overlayActive = computed(() => busy.value || expanded.value)
 .surface-card-page__morph-surface h3 {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 18px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-large;
 }
 
 .surface-card-page__morph-surface p {
     margin-block: 0 12px;
     margin-inline: 0;
-    font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-medium;
     max-inline-size: 70ch;
+}
+@media (max-width: 600px) {
+    .surface-card-page__topbar-content p {
+        display: none;
+    }
+
+    .surface-card-page__canvas {
+        overflow: auto;
+    }
+
+    .surface-card-page__grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
