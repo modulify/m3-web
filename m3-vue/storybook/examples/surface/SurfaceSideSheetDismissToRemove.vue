@@ -528,7 +528,7 @@ onBeforeUnmount(() => {
 
 @media (min-width: 1200px) {
     .surface-side-sheet__body {
-        padding-inline-start: var(--m3-navigation-drawer-width, 360px);
+        padding-inline-start: var(--m3-navigation-content-inset-inline-start);
     }
 }
 

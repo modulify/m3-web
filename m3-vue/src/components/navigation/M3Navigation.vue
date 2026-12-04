@@ -28,16 +28,12 @@
                     ['m3-navigation_' + alignment]: true,
                     ['m3-navigation_modal']: view.modal,
                     ['m3-navigation_hide-collapsed']: appearanceBase === 'rail' && collapse === 'hidden',
-                    ['m3-navigation_rail-leaving']: railLeaving,
+                    ['m3-navigation_rail-leaving']: railHidden && transitioning,
                     ['m3-navigation_rail-hidden']: view.hidden,
                 }"
             >
                 <div v-if="'top' in $slots" class="m3-navigation__top">
                     <slot :view="view" name="top" />
-                </div>
-
-                <div v-if="'header' in $slots" class="m3-navigation__header">
-                    <slot :view="view" name="header" />
                 </div>
 
                 <div class="m3-navigation__body">
@@ -71,13 +67,7 @@ import type { VNode } from 'vue'
 
 import { activateModalFocus } from '@modulify/m3-foundation/lib/modal'
 import { computed } from 'vue'
-import {
-  isBarAppearance,
-  isExpandableAppearance,
-  isExpandedRail,
-  isHiddenRail,
-  isModalExpansion,
-} from '@modulify/m3-foundation/lib/navigation'
+import { isBarAppearance, isModalExpansion } from '@modulify/m3-foundation/lib/navigation'
 import { ref } from 'vue'
 import { resolveNavigationAppearance } from '@modulify/m3-foundation/lib/navigation'
 import { useAttrs, watch } from 'vue'
@@ -127,11 +117,10 @@ const emit = defineEmits([
 ])
 
 defineSlots<{
-  default?: (props: { view: NavigationView }) => VNode[]
-  top?: (props: { view: NavigationView }) => VNode[]
-  header?: (props: { view: NavigationView }) => VNode[]
-  subheader?: (props: { view: NavigationView }) => VNode[]
-  sections?: (props: { view: NavigationView }) => VNode[]
+  top?: (props: { view: NavigationView }) => VNode[];
+  subheader?: (props: { view: NavigationView }) => VNode[];
+  sections?: (props: { view: NavigationView }) => VNode[];
+  default?: (props: { view: NavigationView }) => VNode[];
 }>()
 
 const attrs = useAttrs()
@@ -140,35 +129,56 @@ const breakpoint = useBreakpoint()
 const appearanceBase = computed(() => props.appearance === 'auto'
   ? resolveNavigationAppearance(breakpoint.value.name, props.appearances)
   : props.appearance)
-const transitioning = ref(isModalExpansion(appearanceBase.value, props.expanded, props.expansion, breakpoint.value.ge('large')))
 
-const appearanceActual = computed(() => isExpandedRail(appearanceBase.value, props.expanded)
-  || isHiddenRail(appearanceBase.value, props.expanded, props.collapse) && transitioning.value
+const modalExpanded = computed(() => isModalExpansion(
+  appearanceBase.value,
+  props.expanded,
+  props.expansion,
+  breakpoint.value.ge('large')
+))
+
+const transitioning = ref(modalExpanded.value)
+
+const railHidden = computed(() => appearanceBase.value === 'rail' && props.collapse === 'hidden' && !props.expanded)
+
+const appearanceActual = computed(() => appearanceBase.value === 'rail' && (
+  props.expanded ||
+  props.collapse === 'hidden' && transitioning.value
+)
   ? 'rail-expanded'
   : appearanceBase.value)
 
 const modalDialog = ref<HTMLElement | null>(null)
-const modalExpanded = computed(() => isModalExpansion(appearanceBase.value, props.expanded, props.expansion, breakpoint.value.ge('large')))
-const modalActive = computed(() => isExpandableAppearance(appearanceBase.value)
-  && (isModalExpansion(appearanceBase.value, props.expanded, props.expansion, breakpoint.value.ge('large')) || transitioning.value))
 const modalLabel = computed(() => typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : 'Navigation')
+const modalActive = computed(() => appearanceBase.value === 'rail' && (
+  modalExpanded.value || transitioning.value
+))
 
-const { host: layerHost, ready: layerReady } = useLayerHost(() => modalActive.value)
-
-const railHidden = computed(() => isHiddenRail(appearanceBase.value, props.expanded, props.collapse))
-const railLeaving = computed(() => isHiddenRail(appearanceBase.value, props.expanded, props.collapse) && transitioning.value)
+const {
+  host: layerHost,
+  ready: layerReady,
+} = useLayerHost(() => modalActive.value)
 
 const view = computed<NavigationView>(() => ({
   appearance: appearanceActual.value,
   modal: modalActive.value,
-  hidden: railHidden.value && !railLeaving.value,
+  hidden: railHidden.value && !transitioning.value,
 }))
 
-const navAriaHidden = computed(() => isHiddenRail(appearanceBase.value, props.expanded, props.collapse)
+const navAriaHidden = computed(() => railHidden.value
+    || attrs['aria-hidden'] === true
+    || attrs['aria-hidden'] === 'true'
   ? 'true'
-  : attrs['aria-hidden'] === true || attrs['aria-hidden'] === 'true' ? 'true' : attrs['aria-hidden'] === false || attrs['aria-hidden'] === 'false' ? 'false' : undefined)
-const navInert = computed(() => isHiddenRail(appearanceBase.value, props.expanded, props.collapse)
-  || attrs.inert === true || attrs.inert === '' || attrs.inert === 'true' ? true : undefined)
+  : attrs['aria-hidden'] === false
+    || attrs['aria-hidden'] === 'false'
+    ? 'false'
+    : undefined
+)
+
+const navInert = computed(() => railHidden.value
+  || attrs.inert === true
+  || attrs.inert === ''
+  || attrs.inert === 'true' ? true : undefined)
 
 const navigation = ref<HTMLElement | null>(null)
 
@@ -181,8 +191,10 @@ watch(modalExpanded, expanded => {
 })
 
 watch([appearanceBase, () => props.expanded], ([appearance, expanded], previous) => {
-  if (!isExpandableAppearance(appearance)
-    || (previous && previous[0] !== appearance && !modalExpanded.value)) transitioning.value = false
+  if (appearance !== 'rail' || (appearance !== previous[0] && !modalExpanded.value)) {
+    transitioning.value = false
+  }
+
   if (isBarAppearance(appearance) && expanded) emit('update:expanded', false)
 }, { immediate: true })
 

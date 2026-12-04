@@ -25,7 +25,6 @@
 
                 <M3Badge
                     v-if="'badge' in $slots"
-                    :aria-hidden="inDrawer ? 'true' : 'false'"
                     class="m3-navigation-tab__badge m3-navigation-tab__badge_labelled"
                 >
                     <slot name="badge" />
@@ -33,7 +32,6 @@
 
                 <M3Badge
                     v-else-if="badged"
-                    :aria-hidden="inDrawer ? 'true' : 'false'"
                     class="m3-navigation-tab__badge"
                 />
 
@@ -45,13 +43,6 @@
                     <slot name="label">{{ label }}</slot>
                 </span>
 
-                <span
-                    v-if="'badge' in $slots && inDrawer"
-                    role="status"
-                    class="m3-navigation-tab__badge-label"
-                >
-                    <slot name="badge" />
-                </span>
                 <span ref="rippleSurface" class="m3-navigation-tab__ripple-surface">
                     <M3Ripple :owner="ref(buttonElement)" :surface="rippleSurface" centered />
                 </span>
@@ -134,8 +125,6 @@ const button = ref<M3LinkInstance | null>(null)
 const root = ref<HTMLDivElement | null>(null)
 const rippleSurface = ref<HTMLElement | null>(null)
 const buttonElement = computed(() => button.value?.el ?? null)
-
-const inDrawer = computed(() => appearance.value === 'drawer')
 
 const labelId = computed(() => _id.value + '-label')
 const attrs = useAttrs()

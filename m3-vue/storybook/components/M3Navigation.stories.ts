@@ -54,7 +54,7 @@ const meta = {
   argTypes: {
     appearance: {
       control: 'select',
-      options: ['auto', 'bar', 'bar-vertical', 'rail', 'rail-expanded', 'drawer'],
+      options: ['auto', 'bar', 'bar-vertical', 'rail', 'rail-expanded'],
     },
 
     alignment: {
@@ -152,10 +152,6 @@ const meta = {
                     </M3FabButton>
                 </template>
 
-                <template #header>
-                    {{ text.mail }}
-                </template>
-
                 <NavigationStoryMenu :destinations="destinations.primary" />
 
                 <template #sections>
@@ -183,13 +179,6 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
-
-// noinspection JSUnusedGlobalSymbols Loaded by storybook
-export const NavigationDrawer: Story = {
-  args: {
-    appearance: 'drawer',
-  },
-}
 
 // noinspection JSUnusedGlobalSymbols Loaded by storybook
 export const NavigationRail: Story = {
@@ -515,76 +504,4 @@ export const AdaptiveWithoutBar: Story = {
         </div>
     `,
   }),
-}
-
-// noinspection JSUnusedGlobalSymbols Loaded by storybook
-export const ModalNavigationDrawer: Story = {
-  // eslint-disable-next-line max-lines-per-function
-  render: (args, { globals }) => ({
-    name: 'M3ModalNavigationDrawerStory',
-
-    components: {
-      M3Button,
-      M3Icon,
-      M3Navigation,
-      M3NavigationSection,
-      NavigationStoryMenu,
-      NavigationStoryContent,
-    },
-
-    setup () {
-      const text = localize(globals.locale, messages)
-
-      return {
-        args,
-        destinations: getDestinations(text),
-        expanded: ref(true),
-        locale: globals.locale,
-        text,
-      }
-    },
-
-    template: `
-        <div>
-            <M3Navigation
-                v-bind="args"
-                v-model:expanded="expanded"
-                :appearance="expanded ? 'drawer' : 'rail'"
-            >
-                <template #top="{ view }">
-                    <M3Button
-                        :aria-label="view.appearance === 'drawer' ? text.close : text.open"
-                        appearance="standard"
-                        width="medium"
-                        @click="expanded = !expanded"
-                    >
-                        <M3Icon :name="view.appearance === 'drawer' ? 'menu_open' : 'menu'" />
-                    </M3Button>
-                </template>
-
-                <template #header>
-                    {{ text.mail }}
-                </template>
-
-                <NavigationStoryMenu :destinations="destinations.primary" />
-
-                <template #sections>
-                    <M3NavigationSection>
-                        <template #header>
-                            {{ text.personalFolders }}
-                        </template>
-
-                        <NavigationStoryMenu :destinations="destinations.folders" />
-                    </M3NavigationSection>
-                </template>
-            </M3Navigation>
-
-            <NavigationStoryContent :locale="locale" />
-        </div>
-    `,
-  }),
-
-  args: {
-    appearance: 'drawer',
-  },
 }
