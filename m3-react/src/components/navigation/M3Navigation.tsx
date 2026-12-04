@@ -18,9 +18,6 @@ import { createPortal } from 'react-dom'
 import { CSSTransition } from 'react-transition-group'
 import {
   isBarAppearance,
-  isExpandableAppearance,
-  isExpandedRail,
-  isHiddenRail,
   isModalExpansion,
   resolveNavigationAppearance,
 } from '@modulify/m3-foundation/lib/navigation'
@@ -84,16 +81,6 @@ const Top: FC<ViewSlotProps> = defineSlot('M3Navigation.Top', ({
   </div>
 ))
 
-const Header: FC<ViewSlotProps> = defineSlot('M3Navigation.Header', ({
-  className = '',
-  children = [],
-  ...attrs
-}) => (
-  <div className={toClassName(['m3-navigation__header', className])} {...attrs}>
-    <ViewSlotContent>{children}</ViewSlotContent>
-  </div>
-))
-
 const Subheader: FC<ViewSlotProps> = defineSlot('M3Navigation.Subheader', ({
   className = '',
   children = [],
@@ -124,27 +111,37 @@ export default defineComponent(function M3Navigation({
     ? resolveNavigationAppearance(breakpoint.name, appearances)
     : appearance
   const previousAppearanceBase = useRef(appearanceBase)
+
+  const modalExpanded = isModalExpansion(
+    appearanceBase,
+    expanded,
+    expansion,
+    breakpoint.ge('large')
+  )
+
   const state = useRecord({
-    transitioning: isModalExpansion(appearanceBase, expanded, expansion, breakpoint.ge('large')),
+    transitioning: modalExpanded,
   }, ['transitioning'])
 
-  const appearanceActual = isExpandedRail(appearanceBase, expanded)
-    || isHiddenRail(appearanceBase, expanded, collapse) && state.transitioning
+  const railHidden = appearanceBase === 'rail' && collapse === 'hidden' && !expanded
+
+  const appearanceActual = appearanceBase === 'rail' && (
+    expanded ||
+    collapse === 'hidden' && state.transitioning
+  )
     ? 'rail-expanded'
     : appearanceBase
 
   const modalDialog = useRef<HTMLDivElement | null>(null)
-  const modalExpanded = isModalExpansion(appearanceBase, expanded, expansion, breakpoint.ge('large'))
-  const modalActive = isExpandableAppearance(appearanceBase)
-    && (isModalExpansion(appearanceBase, expanded, expansion, breakpoint.ge('large')) || state.transitioning)
+  const modalActive = appearanceBase === 'rail' && (
+    modalExpanded || state.transitioning
+  )
   const layerHost = useLayerHost(modalActive)
 
-  const railHidden = isHiddenRail(appearanceBase, expanded, collapse)
-  const railLeaving = isHiddenRail(appearanceBase, expanded, collapse) && state.transitioning
   const view: NavigationView = {
     appearance: appearanceActual,
     modal: modalActive,
-    hidden: railHidden && !railLeaving,
+    hidden: railHidden && !state.transitioning,
   }
 
   const scrim = useRef<HTMLDivElement | null>(null)
@@ -155,7 +152,6 @@ export default defineComponent(function M3Navigation({
   const parsed = useMemo(() => distinct(children, {
     slots: {
       top: Top,
-      header: Header,
       subheader: Subheader,
     },
     collections: {
@@ -168,10 +164,10 @@ export default defineComponent(function M3Navigation({
 
   expose({
     expand: () => {
-      if (isExpandableAppearance(appearanceBase)) handlers.onToggle(true)
+      if (appearanceBase === 'rail') handlers.onToggle(true)
     },
     collapse: () => {
-      if (isExpandableAppearance(appearanceBase)) handlers.onToggle(false)
+      if (appearanceBase === 'rail') handlers.onToggle(false)
     },
   })
 
@@ -182,7 +178,7 @@ export default defineComponent(function M3Navigation({
   })
 
   useEffect(() => {
-    if (!isExpandableAppearance(appearanceBase)
+    if (appearanceBase !== 'rail'
       || (previousAppearanceBase.current !== appearanceBase && !modalExpanded)) {
       state.transitioning = false
     }
@@ -261,7 +257,7 @@ export default defineComponent(function M3Navigation({
             ['m3-navigation_' + alignment]: true,
             ['m3-navigation_modal']: view.modal,
             ['m3-navigation_hide-collapsed']: appearanceBase === 'rail' && collapse === 'hidden',
-            ['m3-navigation_rail-leaving']: railLeaving,
+            ['m3-navigation_rail-leaving']: railHidden && state.transitioning,
             ['m3-navigation_rail-hidden']: view.hidden,
           }])}
           aria-hidden={railHidden || ariaHidden}
@@ -272,7 +268,6 @@ export default defineComponent(function M3Navigation({
           <M3NavigationAppearance.Provider value={appearanceActual}>
             <M3NavigationView.Provider value={view}>
               {parsed.slots.top}
-              {parsed.slots.header}
               <div className="m3-navigation__body">
                 <M3NavigationSection>
                   {parsed.slots.subheader}
@@ -288,5 +283,5 @@ export default defineComponent(function M3Navigation({
     layerHost
   )
 }, {
-  slots: { Header, Subheader, Top },
+  slots: { Subheader, Top },
 })

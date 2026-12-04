@@ -441,7 +441,7 @@ test('keeps the vertical bar when it is the allowed bar form', async () => {
   }
 })
 
-test('keeps the bar visible without a modal drawer when an open auto navigation crosses into bar width', async () => {
+test('keeps the bar visible without a modal rail when an open auto navigation crosses into bar width', async () => {
   await page.viewport(900, 800)
   const view = render(<M3Navigation appearance="auto" expanded><M3NavigationTab label="Inbox">★</M3NavigationTab></M3Navigation>)
 
@@ -457,7 +457,7 @@ test('keeps the bar visible without a modal drawer when an open auto navigation 
   }
 })
 
-test('keeps modal drawer focus inside and restores it after dismissal', async () => {
+test('keeps modal rail focus inside and restores it after dismissal', async () => {
   await page.viewport(900, 800)
   const outside = document.createElement('button')
   outside.textContent = 'Outside'
@@ -500,7 +500,7 @@ test('keeps modal drawer focus inside and restores it after dismissal', async ()
   }
 })
 
-test('places rail and drawer at the leading edge in RTL and keeps rail labels visible at 2x text', async () => {
+test('places both rail forms at the leading edge in RTL and keeps rail labels visible at 2x text', async () => {
   await page.viewport(900, 800)
   const previousDirection = document.documentElement.dir
   document.documentElement.dir = 'rtl'
@@ -511,7 +511,7 @@ test('places rail and drawer at the leading edge in RTL and keeps rail labels vi
   const scaledText = document.createElement('style')
   scaledText.textContent = '.m3-navigation-tab__state .m3-navigation-tab__label { font-size: 24px !important; line-height: 32px !important; }'
   document.head.append(scaledText)
-  const tabs = (appearance: 'rail' | 'drawer') => (
+  const tabs = (appearance: 'rail' | 'rail-expanded') => (
     <M3Navigation appearance={appearance}>
       <M3NavigationTab label="Favorites">★</M3NavigationTab>
       <M3NavigationTab label="Outbox">★</M3NavigationTab>
@@ -532,12 +532,11 @@ test('places rail and drawer at the leading edge in RTL and keeps rail labels vi
     expect(label.scrollHeight).toBeLessThanOrEqual(label.clientHeight)
     expect(items[1].getBoundingClientRect().top).toBeGreaterThanOrEqual(items[0].getBoundingClientRect().bottom)
 
-    view.rerender(tabs('drawer'))
-    const drawer = query<HTMLElement>('nav.m3-navigation_drawer')
-    expect(drawer.getBoundingClientRect().right).toBe(900)
-    expect(getComputedStyle(drawer).borderTopLeftRadius).toBe('16px')
-    await waitFor(() => expect(getComputedStyle(content).paddingRight).toBe('360px'))
-    expect(getComputedStyle(host).right).toBe('384px')
+    view.rerender(tabs('rail-expanded'))
+    const expandedRail = query<HTMLElement>('nav.m3-navigation_rail-expanded')
+    expect(expandedRail.getBoundingClientRect().right).toBe(900)
+    await waitFor(() => expect(getComputedStyle(content).paddingRight).toBe('220px'))
+    expect(getComputedStyle(host).right).toBe('244px')
   } finally {
     view.unmount()
     hostView.unmount()

@@ -19,16 +19,15 @@ Navigation connects the main destinations of an app. It gives people a stable ma
 | **Bar** | Three to five primary destinations in compact or medium layouts | Stays at the bottom. Icons and labels are always visible; items stack vertically on narrow screens and sit side by side on medium screens. |
 | **Collapsed rail** | Three to seven primary destinations with enough horizontal space | Stays on the leading edge. A menu button can open an expanded rail; the ordinary collapsed rail remains visible. |
 | **Expanded rail** | Secondary destinations or a larger hierarchy | Standard expansion resizes content; modal expansion overlays it with a scrim. An immersive layout may start with no visible rail and open the modal expanded rail from an external menu button. |
-| **Drawer** | An existing app that deliberately uses the classic drawer | A standard drawer sits beside content; a modal drawer overlays it. Material 3 Expressive recommends an expanded rail for new layouts. |
 
-These distinctions follow Material's [bar](https://m3.material.io/components/navigation-bar/guidelines), [rail](https://m3.material.io/components/navigation-rail/guidelines), and [drawer](https://m3.material.io/components/navigation-drawer/overview) guidance. Choose one primary navigation pattern for a screen; a bar and rail should not appear together.
+These distinctions follow Material's [bar](https://m3.material.io/components/navigation-bar/guidelines) and [rail](https://m3.material.io/components/navigation-rail/guidelines) guidance. Choose one primary navigation pattern for a screen; a bar and rail should not appear together.
 
 ### Design the destinations
 
 - Keep bar destinations to three to five stable top-level pages. For fewer than three, consider tabs. For more than five, choose a different navigation pattern, such as a menu that opens a modal expanded rail.
 - Give every bar and rail destination a short visible label and a recognizable icon. Keep their order fixed and mark exactly one destination active. Only the active destination gets the filled icon and indicator.
-- Put less frequent or nested destinations in additional sections of the expanded rail or drawer. The bar and collapsed rail show the primary section; they do not generate a **More** item.
-- Use a small badge for an update and a numbered badge for a count. In a bar or collapsed rail it follows the icon; in an expanded rail or drawer the badge content appears beside the label.
+- Put less frequent or nested destinations in additional sections of the expanded rail. The bar and collapsed rail show the primary section; they do not generate a **More** item.
+- Use a small badge for an update and a numbered badge for a count. In a bar or collapsed rail it follows the icon; in an expanded rail the badge content appears beside the label.
 
 Navigation goes to a place; a compose or create action belongs in a FAB or another action control. Avoid using a bar for a single task, hiding its labels, or scrolling and reordering its destinations.
 
@@ -46,21 +45,18 @@ Set `appearance` explicitly to keep one form at any width. `appearance="rail"` a
 
 Provide a menu button in `M3Navigation.Top` and change `expanded` or `appearance` when it is activated. Change the icon and accessible name from “open” to “close” in the expanded state. The component does not create a menu button or a route. For an immersive modal rail, combine `appearance="rail"`, `expansion="modal"`, and `collapse="hidden"`; keep the opening button **outside** the hidden navigation. Hiding the ordinary collapsed rail is not the normal rail pattern.
 
-`M3Navigation.Top`, `Header`, and `Subheader` accept a function child `({ view }) => ...`. Descendants in the primary content and additional sections can read the same value with `useM3NavigationView()`, which returns `null` outside `M3Navigation`. `view.appearance` is the currently rendered form, including rail expansion. `view.modal` follows the active dialog state and can remain true during dismissal. `view.hidden` matches the hidden rail state after its exit transition. Static children remain supported.
-
-Classic drawers require explicit `appearance="drawer"`. With this value, `expanded={false}` leaves a standard drawer and `expanded={true}` shows a modal drawer. To close a modal drawer into a rail, control **both** `expanded` and `appearance`, as in [Modal Navigation Drawer](?path=/story/components-m3navigation--modal-navigation-drawer). Expanding a bar never opens a drawer.
+`M3Navigation.Top` and `M3Navigation.Subheader` accept a function child `({ view }) => ...`. Descendants in the primary content and additional sections can read the same value with `useM3NavigationView()`, which returns `null` outside `M3Navigation`. `view.appearance` is the currently rendered form, including rail expansion. `view.modal` follows the active dialog state and can remain true during dismissal. `view.hidden` matches the hidden rail state after its exit transition. Static children remain supported.
 
 ### Place, scroll, and navigate
 
 Give page content `m3-has-navigation`. The inset follows the rendered navigation, whether its form is selected automatically or explicitly. Standard rail expansion changes the leading inset; modal expansion overlays content without adding one. The rail's destination body can scroll while the menu and FAB in `Top` remain visible. Bar destinations stay fixed; place a FAB above the bar rather than over its items.
 
-The app owns the current route: supply `href` or handle `onNavigate`, set each tab's `active` state, and decide whether switching destinations preserves or resets page state. Reselecting the active destination can scroll its page to the top. Give the navigation landmark an `aria-label` when needed, but keep visible destination labels. A modal rail or drawer traps focus, makes the background inert, closes on Escape or scrim click, and restores focus on dismissal.
+The app owns the current route: supply `href` or handle `onNavigate`, set each tab's `active` state, and decide whether switching destinations preserves or resets page state. Reselecting the active destination can scroll its page to the top. Give the navigation landmark an `aria-label` when needed, but keep visible destination labels. A modal rail traps focus, makes the background inert, closes on Escape or scrim click, and restores focus on dismissal.
 
 ### Avoid
 
-- Do not show a bar and rail together or keep a drawer beside a second permanent primary navigation component.
+- Do not show a bar and rail together.
 - Do not hide the ordinary collapsed rail, remove destination labels, select several destinations, or add **More** to squeeze extra items into a bar.
-- Do not use `expanded` to turn a bar into a drawer. Choose an explicit drawer or modal expanded rail for the intended layout.
 - Do not put an immersive rail's opening button inside the navigation that disappears.
 
 ### Basic composition
@@ -96,26 +92,25 @@ In an app, derive `active` from the route and render the actual page in `main`.
 
 | Prop | Values and default | Effect |
 | --- | --- | --- |
-| `appearance` | `auto` (default), `bar`, `bar-vertical`, `rail`, `rail-expanded`, `drawer` | Adaptive or fixed form. `auto` follows the width rules above. |
-| `appearances` | nonempty list of `bar`, `bar-vertical`, `rail`, `rail-expanded`; all four by default | Allowed forms only for `appearance="auto"`. The alternate bar form is preferred before moving to a wider form; `drawer` stays explicit. |
-| `expanded` | `boolean`, default `false` | Controlled expansion for `rail`; modal state for explicit `drawer`. Ignored by fixed `rail-expanded`; a bar requests a reset to `false`. |
+| `appearance` | `auto` (default), `bar`, `bar-vertical`, `rail`, `rail-expanded` | Adaptive or fixed form. `auto` follows the width rules above. |
+| `appearances` | nonempty list of `bar`, `bar-vertical`, `rail`, `rail-expanded`; all four by default | Allowed forms only for `appearance="auto"`. The alternate bar form is preferred before moving to a wider form. |
+| `expanded` | `boolean`, default `false` | Controlled expansion for `rail`. Ignored by fixed `rail-expanded`; a bar requests a reset to `false`. |
 | `expansion` | `auto` (default), `standard`, `modal` | How an expanded `rail` uses layout space. Has no effect on other forms. |
 | `alignment` | `top` (default), `middle`, `bottom` | Aligns destinations in a rail; menu and FAB remain at the top. |
 | `collapse` | `rail` (default), `hidden` | How the unexpanded `rail` is presented. `hidden` removes its inset; use a modal expansion and an external trigger. |
 | `onToggle` | `(expanded: boolean) => void` | Requests a controlled change, including scrim/Escape dismissal and a bar reset. The parent must update `expanded`. |
 | `children`, HTML attributes | React nodes; standard attributes | Children form the slots below. Attributes such as `id` and `aria-label` reach the `nav` landmark. |
 
-The `ref` exposes `expand()` and `collapse()`. They request `onToggle(true)` or `onToggle(false)` for a resolved `rail` or `drawer`; they do not change `expanded` themselves and have no effect for a bar or fixed expanded rail.
+The `ref` exposes `expand()` and `collapse()`. They request `onToggle(true)` or `onToggle(false)` for a resolved `rail`; they do not change `expanded` themselves and have no effect for a bar or fixed expanded rail.
 
 ### `M3Navigation` composition
 
 | Child | Where it appears |
 | --- | --- |
-| `M3Navigation.Top` | Menu, optional FAB, or logo at the top of a rail. Hidden in bar and drawer. |
-| `M3Navigation.Header` | Optional drawer heading. Hidden in bar and rails. |
-| `M3Navigation.Subheader` | Primary section heading in expanded rail and drawer. |
+| `M3Navigation.Top` | Menu, optional FAB, or logo at the top of a rail. Hidden in bar. |
+| `M3Navigation.Subheader` | Primary section heading in expanded rail. |
 | `M3NavigationTab` children | Primary destinations, visible in every form. |
-| `M3NavigationSection` children | Additional groups in expanded rail and drawer; `M3NavigationSection.Header` supplies a heading. |
+| `M3NavigationSection` children | Additional groups in expanded rail; `M3NavigationSection.Header` supplies a heading. |
 
 ### `M3NavigationTab` props, slots, and ref
 
@@ -139,14 +134,13 @@ Put the icon in the default children or `M3NavigationTab.Icon`. `M3NavigationTab
 | --- | --- |
 | `m3-has-navigation` | Follows the navigation form rendered in the document, including explicit forms and modal overlays. Without a rendered navigation, it follows the automatic breakpoints. |
 
-For a modal overlay, the inset follows the navigation underneath. The bar height is measured for its bottom inset. Rail and drawer widths can be themed with `--m3-navigation-rail-width`, `--m3-navigation-rail-expanded-width`, and `--m3-navigation-drawer-width`. Set these width variables on `body` so the navigation and page layout use the same values.
+For a modal overlay, the inset follows the navigation underneath. The bar height is measured for its bottom inset. Rail widths can be themed with `--m3-navigation-rail-width` and `--m3-navigation-rail-expanded-width`. Set these width variables on `body` so the navigation and page layout use the same values.
 
 ## Examples and sources
 
 - [Adaptive Navigation](?path=/story/components-m3navigation--adaptive-navigation), [Adaptive Without Bar](?path=/story/components-m3navigation--adaptive-without-bar), [Navigation Bar](?path=/story/components-m3navigation--navigation-bar), [Vertical Navigation Bar](?path=/story/components-m3navigation--vertical-navigation-bar)
 - [Navigation Rail](?path=/story/components-m3navigation--navigation-rail), [Expanded Navigation Rail](?path=/story/components-m3navigation--navigation-rail-expanded), [Modal Navigation Rail](?path=/story/components-m3navigation--modal-navigation-rail), [Immersive Navigation Rail](?path=/story/components-m3navigation--immersive-navigation-rail)
-- [Navigation Drawer](?path=/story/components-m3navigation--navigation-drawer), [Modal Navigation Drawer](?path=/story/components-m3navigation--modal-navigation-drawer)
-- [Material 3 bar guidelines](https://m3.material.io/components/navigation-bar/guidelines), [rail guidelines](https://m3.material.io/components/navigation-rail/guidelines), [drawer overview](https://m3.material.io/components/navigation-drawer/overview)
+- [Material 3 bar guidelines](https://m3.material.io/components/navigation-bar/guidelines), [rail guidelines](https://m3.material.io/components/navigation-rail/guidelines)
 
 </Localized>
 
@@ -165,16 +159,15 @@ For a modal overlay, the inset follows the navigation underneath. The bar height
 | **Bar** | Три–пять основных разделов на компактном или среднем экране | Находится внизу. Иконки и подписи всегда видимы: на узком экране они расположены вертикально, на среднем — рядом. |
 | **Свернутый rail** | Три–семь основных разделов при достаточной ширине | Находится у начального края окна. Кнопка меню может открыть раскрытый rail; обычный свернутый rail остаётся видимым. |
 | **Раскрытый rail** | Дополнительные разделы или более глубокая иерархия | Standard-вариант сдвигает содержимое, modal-вариант перекрывает его со scrim. В полноэкранном сценарии внешняя кнопка может открыть модальный rail без постоянного свернутого rail. |
-| **Drawer** | Существующее приложение, осознанно использующее классический drawer | Standard-вариант находится рядом с содержимым, modal-вариант перекрывает его. Для новых компоновок Material 3 Expressive рекомендует раскрытый rail. |
 
-Эти различия следуют рекомендациям Material для [bar](https://m3.material.io/components/navigation-bar/guidelines), [rail](https://m3.material.io/components/navigation-rail/guidelines) и [drawer](https://m3.material.io/components/navigation-drawer/overview). На одном экране выбирайте один основной вид навигации; bar и rail не должны быть видны одновременно.
+Эти различия следуют рекомендациям Material для [bar](https://m3.material.io/components/navigation-bar/guidelines) и [rail](https://m3.material.io/components/navigation-rail/guidelines). На одном экране выбирайте один основной вид навигации; bar и rail не должны быть видны одновременно.
 
 ### Спроектируйте разделы
 
 - В bar помещайте от трёх до пяти постоянных разделов верхнего уровня. Для меньшего числа лучше подходят вкладки; при числе больше пяти нужен другой вид навигации, например меню с модальным раскрытым rail.
 - У каждого раздела bar и rail должны быть короткая видимая подпись и узнаваемая иконка. Сохраняйте порядок пунктов и делайте активным ровно один. Заполненная иконка и индикатор нужны только ему.
-- Менее частые или вложенные разделы группируйте в дополнительных секциях раскрытого rail или drawer. Bar и свернутый rail показывают основную секцию; пункт **«Ещё»** автоматически не появляется.
-- Малый бейдж обозначает обновление, числовой — количество. В bar и свернутом rail он привязан к иконке, в раскрытом rail и drawer содержимое бейджа находится рядом с подписью.
+- Менее частые или вложенные разделы группируйте в дополнительных секциях раскрытого rail. Bar и свернутый rail показывают основную секцию; пункт **«Ещё»** автоматически не появляется.
+- Малый бейдж обозначает обновление, числовой — количество. В bar и свернутом rail он привязан к иконке, в раскрытом rail содержимое бейджа находится рядом с подписью.
 
 Пункт навигации ведёт в раздел, а не выполняет действие. Например, кнопке создания письма место в FAB или другом элементе действий. Не используйте bar для одной задачи, не убирайте подписи и не прокручивайте или переставляйте его пункты.
 
@@ -192,21 +185,18 @@ For a modal overlay, the inset follows the navigation underneath. The bar height
 
 Кнопку меню передайте через `M3Navigation.Top` и по нажатию меняйте `expanded` или `appearance`. В раскрытом состоянии иконка и доступное имя должны говорить о закрытии. Компонент не создаёт кнопку меню и не управляет маршрутом. Для полноэкранного модального rail используйте `appearance="rail"`, `expansion="modal"` и `collapse="hidden"`; кнопку открытия оставьте **вне** скрытой навигации. Скрытый свернутый rail не является обычным состоянием rail.
 
-`M3Navigation.Top`, `Header` и `Subheader` принимают функцию-ребёнка `({ view }) => ...`. Дочерние элементы основного содержимого и дополнительных секций получают то же значение через `useM3NavigationView()`, который вне `M3Navigation` возвращает `null`. `view.appearance` содержит фактически отображаемый вид, включая раскрытый rail. `view.modal` соответствует состоянию модального диалога и может оставаться истинным во время закрытия. `view.hidden` соответствует состоянию rail после завершения его ухода за край экрана. Обычный статический контент также поддерживается.
-
-Классический drawer включается только явным `appearance="drawer"`. При нём `expanded={false}` оставляет стандартный drawer, а `expanded={true}` показывает модальный. Чтобы после закрытия модального drawer получить rail, управляйте **и** `expanded`, **и** `appearance`, как в [Modal Navigation Drawer](?path=/story/components-m3navigation--modal-navigation-drawer). Раскрытие bar не открывает drawer.
+`M3Navigation.Top` и `M3Navigation.Subheader` принимают функцию-ребёнка `({ view }) => ...`. Дочерние элементы основного содержимого и дополнительных секций получают то же значение через `useM3NavigationView()`, который вне `M3Navigation` возвращает `null`. `view.appearance` содержит фактически отображаемый вид, включая раскрытый rail. `view.modal` соответствует состоянию модального диалога и может оставаться истинным во время закрытия. `view.hidden` соответствует состоянию rail после завершения его ухода за край экрана. Обычный статический контент также поддерживается.
 
 ### Расположение, прокрутка и переходы
 
 Добавьте содержимому `m3-has-navigation`. Отступ следует за фактически отображаемым видом навигации, выбранным автоматически или явно. При стандартном раскрытии rail меняется отступ у начального края, при модальном содержимое перекрывается без дополнительного отступа. В rail при нехватке высоты прокручивается область пунктов, а меню и FAB в `Top` остаются видимыми. Пункты bar неподвижны; размещайте FAB над bar, а не поверх него.
 
-Приложение хранит текущий маршрут: задайте `href` или обработайте `onNavigate`, выставляйте `active` у пунктов и решайте, сохранять ли состояние раздела при переходе. Повторный выбор активного раздела может прокрутить его страницу наверх. При необходимости задайте landmark понятное `aria-label`, но не заменяйте им видимые подписи. Модальный rail или drawer удерживает фокус внутри, делает фон инертным, закрывается по Escape или нажатию на scrim и восстанавливает фокус после закрытия.
+Приложение хранит текущий маршрут: задайте `href` или обработайте `onNavigate`, выставляйте `active` у пунктов и решайте, сохранять ли состояние раздела при переходе. Повторный выбор активного раздела может прокрутить его страницу наверх. При необходимости задайте landmark понятное `aria-label`, но не заменяйте им видимые подписи. Модальный rail удерживает фокус внутри, делает фон инертным, закрывается по Escape или нажатию на scrim и восстанавливает фокус после закрытия.
 
 ### Чего избегать
 
-- Не показывайте bar и rail одновременно и не держите drawer рядом со вторым постоянным компонентом основной навигации.
+- Не показывайте bar и rail одновременно.
 - Не скрывайте обычный свернутый rail, не убирайте подписи, не делайте активными несколько пунктов и не добавляйте **«Ещё»**, чтобы втиснуть лишние разделы в bar.
-- Не используйте `expanded` для превращения bar в drawer. Для нужной компоновки выберите явный drawer или модальный раскрытый rail.
 - Не помещайте кнопку открытия полноэкранного rail внутрь навигации, которая исчезает.
 
 ### Простейшая композиция
@@ -242,26 +232,25 @@ For a modal overlay, the inset follows the navigation underneath. The bar height
 
 | Prop | Значения и умолчание | Действие |
 | --- | --- | --- |
-| `appearance` | `auto` (по умолчанию), `bar`, `bar-vertical`, `rail`, `rail-expanded`, `drawer` | Адаптивный или закреплённый вид. Пороги `auto` указаны выше. |
-| `appearances` | непустой список из `bar`, `bar-vertical`, `rail`, `rail-expanded`; по умолчанию все четыре | Разрешённые виды только для `appearance="auto"`. Второй вариант bar выбирается перед переходом к более широкому виду; `drawer` выбирается только явно. |
-| `expanded` | `boolean`, по умолчанию `false` | Управляемое раскрытие `rail` или модальное состояние явного `drawer`. Не влияет на закреплённый `rail-expanded`; bar запрашивает сброс в `false`. |
+| `appearance` | `auto` (по умолчанию), `bar`, `bar-vertical`, `rail`, `rail-expanded` | Адаптивный или закреплённый вид. Пороги `auto` указаны выше. |
+| `appearances` | непустой список из `bar`, `bar-vertical`, `rail`, `rail-expanded`; по умолчанию все четыре | Разрешённые виды только для `appearance="auto"`. Второй вариант bar выбирается перед переходом к более широкому виду. |
+| `expanded` | `boolean`, по умолчанию `false` | Управляемое раскрытие `rail`. Не влияет на закреплённый `rail-expanded`; bar запрашивает сброс в `false`. |
 | `expansion` | `auto` (по умолчанию), `standard`, `modal` | Определяет, занимает ли раскрытый `rail` место в компоновке. На другие виды не влияет. |
 | `alignment` | `top` (по умолчанию), `middle`, `bottom` | Выравнивает группу пунктов в rail; меню и FAB остаются сверху. |
 | `collapse` | `rail` (по умолчанию), `hidden` | Как выглядит нераскрытый `rail`. Значение `hidden` убирает его отступ; используйте модальное раскрытие и внешнюю кнопку. |
 | `onToggle` | `(expanded: boolean) => void` | Запрос на изменение управляемого `expanded`, в том числе по scrim/Escape и при сбросе bar. Родитель обновляет prop. |
 | `children`, HTML-атрибуты | React-элементы; стандартные атрибуты | Дочерние элементы образуют слоты ниже. `id` и `aria-label` передаются в `nav`. |
 
-`ref` предоставляет `expand()` и `collapse()`. При базовом виде `rail` или `drawer` они вызывают `onToggle(true)` или `onToggle(false)`; сами `expanded` не меняют. В bar и закреплённом раскрытом rail методы ничего не делают.
+`ref` предоставляет `expand()` и `collapse()`. При базовом виде `rail` они вызывают `onToggle(true)` или `onToggle(false)`; сами `expanded` не меняют. В bar и закреплённом раскрытом rail методы ничего не делают.
 
 ### Состав `M3Navigation`
 
 | Дочерний элемент | Где показывается |
 | --- | --- |
-| `M3Navigation.Top` | Меню, необязательный FAB или логотип сверху rail. Скрыт в bar и drawer. |
-| `M3Navigation.Header` | Необязательный заголовок drawer. Скрыт в bar и rail. |
-| `M3Navigation.Subheader` | Заголовок основной секции в раскрытом rail и drawer. |
+| `M3Navigation.Top` | Меню, необязательный FAB или логотип сверху rail. Скрыт в bar. |
+| `M3Navigation.Subheader` | Заголовок основной секции в раскрытом rail. |
 | Дочерние `M3NavigationTab` | Основные пункты, видимые в любом виде. |
-| Дочерние `M3NavigationSection` | Дополнительные группы в раскрытом rail и drawer; `M3NavigationSection.Header` задаёт заголовок. |
+| Дочерние `M3NavigationSection` | Дополнительные группы в раскрытом rail; `M3NavigationSection.Header` задаёт заголовок. |
 
 ### Свойства, слоты и ref `M3NavigationTab`
 
@@ -285,13 +274,12 @@ For a modal overlay, the inset follows the navigation underneath. The bar height
 | --- | --- |
 | `m3-has-navigation` | Следует за видом навигации в документе, в том числе явно выбранным и модальным. Если навигация не отображается, действует схема автоматических брейкпоинтов. |
 
-При модальном перекрытии отступ следует за навигацией, которая остаётся под ним. Фактическая высота bar измеряется для нижнего отступа. Ширины rail и drawer можно настроить через `--m3-navigation-rail-width`, `--m3-navigation-rail-expanded-width` и `--m3-navigation-drawer-width`. Задавайте эти переменные на `body`, чтобы навигация и раскладка страницы использовали одинаковые значения.
+При модальном перекрытии отступ следует за навигацией, которая остаётся под ним. Фактическая высота bar измеряется для нижнего отступа. Ширины rail можно настроить через `--m3-navigation-rail-width` и `--m3-navigation-rail-expanded-width`. Задавайте эти переменные на `body`, чтобы навигация и раскладка страницы использовали одинаковые значения.
 
 ## Примеры и источники
 
 - [Адаптивная навигация](?path=/story/components-m3navigation--adaptive-navigation), [адаптивная навигация без bar](?path=/story/components-m3navigation--adaptive-without-bar), [нижняя панель](?path=/story/components-m3navigation--navigation-bar), [панель с подписями под иконками](?path=/story/components-m3navigation--vertical-navigation-bar)
 - [Свернутый rail](?path=/story/components-m3navigation--navigation-rail), [раскрытый rail](?path=/story/components-m3navigation--navigation-rail-expanded), [модальный rail](?path=/story/components-m3navigation--modal-navigation-rail), [полноэкранный modal rail](?path=/story/components-m3navigation--immersive-navigation-rail)
-- [Стандартный drawer](?path=/story/components-m3navigation--navigation-drawer), [модальный drawer](?path=/story/components-m3navigation--modal-navigation-drawer)
-- [Рекомендации Material 3 для bar](https://m3.material.io/components/navigation-bar/guidelines), [rail](https://m3.material.io/components/navigation-rail/guidelines), [обзор drawer](https://m3.material.io/components/navigation-drawer/overview)
+- [Рекомендации Material 3 для bar](https://m3.material.io/components/navigation-bar/guidelines), [rail](https://m3.material.io/components/navigation-rail/guidelines)
 
 </Localized>
