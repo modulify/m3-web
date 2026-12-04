@@ -5,18 +5,11 @@
 
 @use './variables' as *;
 
-@each $appearance in bar, rail, rail-expanded, drawer {
+@each $appearance in bar, rail, rail-expanded {
   @keyframes m3-navigation-content-#{$appearance} {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-}
-
-@mixin m3-navigation-drawer {
-  inline-size: $m3-navigation-drawer-width;
-  padding-block: 12px;
-  border-start-end-radius: 16px;
-  border-end-end-radius: 16px;
 }
 
 @mixin m3-navigation-rail {
@@ -123,12 +116,6 @@
     justify-content: space-between;
   }
 
-  &_drawer { @include m3-navigation-drawer; }
-
-  &_drawer {
-    overflow-y: auto;
-  }
-
   &_bar {
     inline-size: 100%;
     block-size: auto;
@@ -147,9 +134,8 @@
     }
   }
 
-  @each $appearance in bar, rail, rail-expanded, drawer {
+  @each $appearance in bar, rail, rail-expanded {
     &_#{$appearance} &__top,
-    &_#{$appearance} &__header,
     &_#{$appearance} &__section {
       animation: m3-navigation-content-#{$appearance} 350ms ease-out 100ms both;
     }
@@ -204,7 +190,6 @@
     }
   }
 
-  &_drawer &__top,
   &_bar &__top {
     display: none;
   }
@@ -217,28 +202,6 @@
 
   &_rail-expanded &__top .m3-button_fixed {
     margin-inline-start: 8px;
-  }
-
-  &__header {
-    display: flex;
-    inline-size: 100%;
-    block-size: 56px;
-    padding-block: 8px;
-    padding-inline: 28px 20px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 10px;
-    align-self: stretch;
-    color: var(--m3-sys-on-surface-variant);
-    @include m3-typography.title-small;
-    letter-spacing: 0.1px;
-  }
-
-  &_rail &__header,
-  &_rail-expanded &__header,
-  &_bar &__header {
-    display: none;
   }
 
   &__section {
@@ -391,7 +354,6 @@
     }
 
     & &__top,
-    & &__header,
     & &__section {
       animation: none;
     }
@@ -424,10 +386,6 @@
     inline-size: 100%;
     block-size: auto;
     min-block-size: 56px;
-  }
-
-  &_in-drawer {
-    inline-size: 100%;
   }
 
   &_in-bar {
@@ -599,12 +557,6 @@
     background: transparent;
   }
 
-  &_in-drawer &__state {
-    padding-block: 16px;
-    padding-inline: 16px 24px;
-    gap: 12px;
-  }
-
   &_in-bar &__state {
     min-inline-size: 0;
     padding-block: 0;
@@ -739,10 +691,6 @@
     }
   }
 
-  &_in-drawer#{&}_active &__button:hover  &__state { background: var(--m3-state-layers-on-secondary-container-opacity-008); }
-  &_in-drawer#{&}_active &__button:focus  &__state { background: var(--m3-state-layers-on-secondary-container-opacity-012); }
-  &_in-drawer#{&}_active &__button:active &__state { background: var(--m3-state-layers-on-secondary-container-opacity-020); }
-
   &__icon {
     display: flex;
     @include m3-shape.square(24px);
@@ -850,19 +798,6 @@
     @include m3-typography.label-medium-prominent;
   }
 
-  &__badge-label {
-    color: var(--m3-sys-on-surface-variant);
-    text-align: end;
-  }
-
-  &_in-rail &__state &__badge-label {
-    display: none;
-  }
-
-  &_in-bar &__state &__badge-label {
-    display: none;
-  }
-
   &__badge {
     position: absolute;
     inset-inline-start: calc(50% + 8px);
@@ -880,10 +815,6 @@
     align-self: center;
     flex: 0 0 auto;
     order: 3;
-  }
-
-  &_in-drawer &__badge {
-    display: none;
   }
 
   &_in-bar &__badge {
@@ -948,8 +879,7 @@ body {
   }
 
   &:has(.m3-navigation_rail),
-  &:has(.m3-navigation_rail-expanded),
-  &:has(.m3-navigation_drawer) {
+  &:has(.m3-navigation_rail-expanded) {
     --m3-navigation-content-inset-block-end: 0px;
     --m3-navigation-snackbar-inline-gap: 24px;
     --m3-navigation-snackbar-block-gap: var(--m3-layout-edge-gap);
@@ -964,13 +894,8 @@ body {
     --m3-navigation-snackbar-block-gap: 24px;
   }
 
-  &:has(.m3-navigation_rail-expanded.m3-navigation_modal),
-  &:has(.m3-navigation_drawer.m3-navigation_modal) {
+  &:has(.m3-navigation_rail-expanded.m3-navigation_modal) {
     --m3-navigation-content-inset-inline-start: #{$m3-navigation-rail-width};
-  }
-
-  &:has(.m3-navigation_drawer:not(.m3-navigation_modal)) {
-    --m3-navigation-content-inset-inline-start: #{$m3-navigation-drawer-width};
   }
 
   &:has(.m3-navigation_hide-collapsed:not(.m3-navigation_rail-expanded)),
