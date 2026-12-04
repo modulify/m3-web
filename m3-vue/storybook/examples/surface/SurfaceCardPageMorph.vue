@@ -348,7 +348,7 @@ const overlayActive = computed(() => busy.value || expanded.value)
 
 @media (min-width: 1200px) {
     .surface-card-page__body {
-        padding-inline-start: var(--m3-navigation-drawer-width, 360px);
+        padding-inline-start: var(--m3-navigation-content-inset-inline-start);
     }
 }
 

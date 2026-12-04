@@ -65,9 +65,9 @@ describe('m3-vue/navigation-tab', () => {
     expect(button.getAttribute('aria-labelledby')).toBeNull()
   })
 
-  test('places drawer badges beside labels and hides icon badges from speech', () => {
+  test('places expanded rail badges beside labels', () => {
     render(M3Navigation, {
-      props: { appearance: 'drawer' },
+      props: { appearance: 'rail-expanded' },
       slots: { default: () => [
         h(M3NavigationTab, { label: 'Inbox' }, {
           default: () => h(M3Icon, { name: 'mail' }),
@@ -81,8 +81,8 @@ describe('m3-vue/navigation-tab', () => {
 
     const badges = document.querySelectorAll('.m3-navigation-tab__badge')
     expect(badges).toHaveLength(2)
-    expect([...badges].every(badge => badge.getAttribute('aria-hidden') === 'true')).toBe(true)
-    expect(document.querySelector('.m3-navigation-tab__badge-label')?.textContent).toBe('12')
+    expect([...badges].every(badge => !badge.hasAttribute('aria-hidden'))).toBe(true)
+    expect(badges[0].textContent).toBe('12')
   })
 
   test('exposes programmatic focus and click while respecting prevented navigation', async () => {

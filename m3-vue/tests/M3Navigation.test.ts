@@ -48,7 +48,6 @@ describe('m3-vue/navigation', () => {
       props: { appearance: 'rail', collapse: 'hidden', expansion: 'modal', expanded: false },
       slots: {
         top: slot('top-view'),
-        header: slot('header-view'),
         subheader: slot('subheader-view'),
         default: slot('content-view'),
         sections: slot('sections-view'),
@@ -58,7 +57,7 @@ describe('m3-vue/navigation', () => {
     const hidden = JSON.stringify({
       appearance: 'rail', modal: false, hidden: true,
     })
-    for (const id of ['top-view', 'header-view', 'subheader-view', 'content-view', 'sections-view']) {
+    for (const id of ['top-view', 'subheader-view', 'content-view', 'sections-view']) {
       expect(screen.getByTestId(id).textContent).toBe(hidden)
     }
 
@@ -67,7 +66,7 @@ describe('m3-vue/navigation', () => {
     const shown = JSON.stringify({
       appearance: 'rail-expanded', modal: true, hidden: false,
     })
-    for (const id of ['top-view', 'header-view', 'subheader-view', 'content-view', 'sections-view']) {
+    for (const id of ['top-view', 'subheader-view', 'content-view', 'sections-view']) {
       expect(screen.getByTestId(id).textContent).toBe(shown)
     }
   })
@@ -79,7 +78,6 @@ describe('m3-vue/navigation', () => {
       },
       slots: {
         top: 'Top',
-        header: 'Header',
         subheader: 'Subheader',
         default: 'Main item',
         sections: 'Extra section',
@@ -89,7 +87,6 @@ describe('m3-vue/navigation', () => {
     await nextTick()
 
     expect(screen.getByText('Top')).not.toBeNull()
-    expect(screen.getByText('Header')).not.toBeNull()
     expect(screen.getByText('Subheader')).not.toBeNull()
     expect(screen.getByText('Main item')).not.toBeNull()
     expect(screen.getByText('Extra section')).not.toBeNull()
@@ -182,16 +179,13 @@ describe('m3-vue/navigation', () => {
     window.dispatchEvent(new Event('resize'))
   })
 
-  test('offers standard and modal rail expansion without changing explicit drawer', async () => {
+  test('offers standard and modal rail expansion', async () => {
     const view = render(M3Navigation, { props: { appearance: 'rail', expanded: true, expansion: 'standard' } })
 
     expect(document.querySelector('nav.m3-navigation_rail-expanded:not(.m3-navigation_modal)')).not.toBeNull()
 
     await view.rerender({ appearance: 'rail', expanded: true, expansion: 'modal' })
     expect(document.querySelector('nav.m3-navigation_rail-expanded.m3-navigation_modal')).not.toBeNull()
-
-    await view.rerender({ appearance: 'drawer', expanded: false })
-    expect(document.querySelector('nav.m3-navigation_drawer:not(.m3-navigation_modal)')).not.toBeNull()
   })
 
   test('keeps forced rail-expanded standard', () => {
@@ -225,7 +219,7 @@ describe('m3-vue/navigation', () => {
     expect(document.querySelector('.m3-navigation__more')).toBeNull()
   })
 
-  test('does not expand an explicitly requested bar into a drawer', async () => {
+  test('does not expand an explicitly requested bar', async () => {
     const view = render(M3Navigation, { props: { appearance: 'bar', expanded: true }, slots: { default: 'Home' } })
     await nextTick()
 
