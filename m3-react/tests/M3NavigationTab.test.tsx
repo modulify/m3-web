@@ -81,9 +81,9 @@ describe('m3-react/navigation-tab', () => {
     expect(screen.getByRole('link', { name: 'Inbox' }).getAttribute('href')).toBe('/inbox')
   })
 
-  test('places drawer badges beside labels and hides icon badges from speech', () => {
+  test('places expanded rail badges beside labels', () => {
     const { container } = render(
-      <M3NavigationAppearance.Provider value="drawer">
+      <M3NavigationAppearance.Provider value="rail-expanded">
         <M3NavigationTab active>
           <M3NavigationTab.Icon><M3Icon name="mail" /></M3NavigationTab.Icon>
           <M3NavigationTab.Label>Inbox</M3NavigationTab.Label>
@@ -94,8 +94,8 @@ describe('m3-react/navigation-tab', () => {
 
     const badge = container.querySelector('.m3-navigation-tab__badge') as HTMLElement
 
-    expect(badge.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelector('.m3-navigation-tab__badge-label')?.textContent).toBe('12')
+    expect(badge.getAttribute('aria-hidden')).toBeNull()
+    expect(badge.textContent).toBe('12')
     expect(screen.getByRole('button', { name: 'Inbox' })).not.toBeNull()
   })
 

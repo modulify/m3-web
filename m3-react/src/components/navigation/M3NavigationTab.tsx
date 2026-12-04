@@ -94,7 +94,6 @@ export default defineComponent(function M3NavigationTab({
     ? breakpoint.ge('large') ? 'rail-expanded' : breakpoint.ge('expanded') ? 'rail' : 'bar'
     : requestedAppearance
   const appearance = resolvedAppearance === 'bar-vertical' ? 'bar' : resolvedAppearance
-  const inDrawer = appearance === 'drawer'
 
   const hasLabel = hasSlot('label') || label.length > 0
 
@@ -150,7 +149,6 @@ export default defineComponent(function M3NavigationTab({
 
           {hasSlot('badge') || badged ? (
             <M3Badge
-              aria-hidden={inDrawer}
               role="status"
               className={toClassName({
                 'm3-navigation-tab__badge': true,
@@ -167,15 +165,6 @@ export default defineComponent(function M3NavigationTab({
               className="m3-navigation-tab__label"
             >
               {slots.label ?? label}
-            </span>
-          ) : null}
-
-          {hasSlot('badge') && inDrawer ? (
-            <span
-              role="status"
-              className="m3-navigation-tab__badge-label"
-            >
-              {slots.badge}
             </span>
           ) : null}
 

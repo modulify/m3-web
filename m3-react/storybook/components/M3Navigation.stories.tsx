@@ -96,7 +96,7 @@ const meta = {
   argTypes: {
     appearance: {
       control: 'select',
-      options: ['auto', 'bar', 'bar-vertical', 'rail', 'rail-expanded', 'drawer'],
+      options: ['auto', 'bar', 'bar-vertical', 'rail', 'rail-expanded'],
     },
 
     alignment: {
@@ -172,10 +172,6 @@ const meta = {
             )}
           </M3Navigation.Top>
 
-          <M3Navigation.Header>
-            {text.mail}
-          </M3Navigation.Header>
-
           <NavigationStoryMenu text={text} labels={labels} />
         </M3Navigation>
 
@@ -193,13 +189,6 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
-
-// noinspection JSUnusedGlobalSymbols Loaded by storybook
-export const NavigationDrawer: Story = {
-  args: {
-    appearance: 'drawer',
-  },
-}
 
 // noinspection JSUnusedGlobalSymbols Loaded by storybook
 export const NavigationRail: Story = {
@@ -417,54 +406,5 @@ export const AdaptiveWithoutBar: Story = {
         <NavigationStoryContent locale={globals.locale} topAction={!wide} />
       </>
     )
-  },
-}
-
-// noinspection JSUnusedGlobalSymbols Loaded by storybook
-export const ModalNavigationDrawer: Story = {
-  render: ({
-    appearance: _appearance,
-    expanded: _expanded,
-    onToggle: _onToggle,
-    ...args
-  }, { globals }) => {
-    const [expanded, setExpanded] = useState(true)
-    const text = localize(globals.locale, messages)
-
-    return (
-      <>
-        <M3Navigation
-          expanded={expanded}
-          appearance={expanded ? 'drawer' : 'rail'}
-          {...args}
-          onToggle={setExpanded}
-        >
-          <M3Navigation.Top>
-            {({ view }) => (
-              <M3Button
-                aria-label={view.appearance === 'drawer' ? text.close : text.open}
-                appearance="standard"
-                width="medium"
-                onClick={() => setExpanded(!expanded)}
-              >
-                <M3Icon name={view.appearance === 'drawer' ? 'menu_open' : 'menu'} />
-              </M3Button>
-            )}
-          </M3Navigation.Top>
-
-          <M3Navigation.Header>
-            {text.mail}
-          </M3Navigation.Header>
-
-          <NavigationStoryMenu text={text} />
-        </M3Navigation>
-
-        <NavigationStoryContent locale={globals.locale} />
-      </>
-    )
-  },
-
-  args: {
-    appearance: 'drawer',
   },
 }

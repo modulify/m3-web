@@ -29,7 +29,6 @@ describe('m3-react/navigation', () => {
   test('accepts empty navigation and section slots', () => {
     render(<M3Navigation appearance="rail">
       <M3Navigation.Top />
-      <M3Navigation.Header />
       <M3Navigation.Subheader />
       <M3NavigationSection>
         <M3NavigationSection.Header />
@@ -37,7 +36,6 @@ describe('m3-react/navigation', () => {
     </M3Navigation>)
 
     expect(document.querySelector('.m3-navigation__top')).not.toBeNull()
-    expect(document.querySelector('.m3-navigation__header')).not.toBeNull()
     expect(document.querySelector('.m3-navigation__section-header')).not.toBeNull()
   })
 
@@ -47,7 +45,8 @@ describe('m3-react/navigation', () => {
 
       return (
         <M3Navigation
-          appearance="drawer"
+          appearance="rail"
+          expansion="modal"
           expanded={expanded}
           onToggle={setExpanded}
         >
@@ -89,9 +88,6 @@ describe('m3-react/navigation', () => {
         <M3Navigation.Top>
           {({ view }) => <output data-testid="top-view">{JSON.stringify(view)}</output>}
         </M3Navigation.Top>
-        <M3Navigation.Header>
-          {({ view }) => <output data-testid="header-view">{JSON.stringify(view)}</output>}
-        </M3Navigation.Header>
         <M3Navigation.Subheader>
           {({ view }) => <output data-testid="subheader-view">{JSON.stringify(view)}</output>}
         </M3Navigation.Subheader>
@@ -106,7 +102,7 @@ describe('m3-react/navigation', () => {
     const hidden = JSON.stringify({
       appearance: 'rail', modal: false, hidden: true,
     })
-    for (const id of ['top-view', 'header-view', 'subheader-view', 'content-view', 'section-view']) {
+    for (const id of ['top-view', 'subheader-view', 'content-view', 'section-view']) {
       expect(screen.getByTestId(id).textContent).toBe(hidden)
     }
 
@@ -115,7 +111,7 @@ describe('m3-react/navigation', () => {
     const shown = JSON.stringify({
       appearance: 'rail-expanded', modal: true, hidden: false,
     })
-    for (const id of ['top-view', 'header-view', 'subheader-view', 'content-view', 'section-view']) {
+    for (const id of ['top-view', 'subheader-view', 'content-view', 'section-view']) {
       expect(screen.getByTestId(id).textContent).toBe(shown)
     }
   })
@@ -126,7 +122,6 @@ describe('m3-react/navigation', () => {
     render(
       <M3Navigation expanded={true} onToggle={onToggle}>
         <M3Navigation.Top>Top</M3Navigation.Top>
-        <M3Navigation.Header>Header</M3Navigation.Header>
         <M3Navigation.Subheader>Subheader</M3Navigation.Subheader>
 
         <M3NavigationTab label="Home" />
@@ -139,7 +134,6 @@ describe('m3-react/navigation', () => {
     )
 
     expect(screen.getByText('Top')).not.toBeNull()
-    expect(screen.getByText('Header')).not.toBeNull()
     expect(screen.getByText('Subheader')).not.toBeNull()
     expect(screen.getByText('Section header')).not.toBeNull()
 
@@ -155,9 +149,6 @@ describe('m3-react/navigation', () => {
       <M3Navigation expanded={true}>
         <>
           <M3Navigation.Top>Top from fragment</M3Navigation.Top>
-          <>
-            <M3Navigation.Header>Header from nested fragment</M3Navigation.Header>
-          </>
         </>
 
         <M3NavigationTab label="Home" />
@@ -177,7 +168,6 @@ describe('m3-react/navigation', () => {
     )
 
     expect(screen.getByText('Top from fragment')).not.toBeNull()
-    expect(screen.getByText('Header from nested fragment')).not.toBeNull()
     expect(screen.getByText('First section')).not.toBeNull()
     expect(screen.getByText('Second section')).not.toBeNull()
   })
@@ -275,7 +265,7 @@ describe('m3-react/navigation', () => {
     act(() => window.dispatchEvent(new Event('resize')))
   })
 
-  test('offers standard and modal rail expansion without changing explicit drawer', () => {
+  test('offers standard and modal rail expansion', () => {
     const { rerender } = render(
       <M3Navigation appearance="rail" expansion="standard" expanded>
         <M3NavigationTab label="Home" />
@@ -288,10 +278,6 @@ describe('m3-react/navigation', () => {
 
     rerender(<M3Navigation appearance="rail" expansion="modal" expanded><M3NavigationTab label="Home" /></M3Navigation>)
     expect(document.querySelector('nav.m3-navigation_rail-expanded.m3-navigation_modal')).not.toBeNull()
-
-    rerender(<M3Navigation appearance="drawer"><M3NavigationTab label="Home" /></M3Navigation>)
-    expect(document.querySelector('nav.m3-navigation_drawer:not(.m3-navigation_modal)')).not.toBeNull()
-    expect(document.querySelector('.m3-navigation-tab_in-drawer')).not.toBeNull()
   })
 
   test('keeps forced rail-expanded standard and exposes every section', () => {
@@ -336,7 +322,7 @@ describe('m3-react/navigation', () => {
     expect(document.querySelector('.m3-navigation__more')).toBeNull()
   })
 
-  test('does not expand an explicitly requested bar into a drawer', () => {
+  test('does not expand an explicitly requested bar', () => {
     const ref = createRef<M3NavigationExposed>()
     const onToggle = vi.fn()
 
