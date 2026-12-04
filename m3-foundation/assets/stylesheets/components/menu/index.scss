@@ -16,9 +16,10 @@
   min-inline-size: 112px;
   max-inline-size: 280px;
   max-block-size: calc(100dvh - 24px);
-  padding: 4px;
+  padding: 2px;
   align-items: flex-start;
   flex-direction: column;
+  gap: 2px;
   border-radius: 16px;
   background: var(--m3-menu-container-color);
   box-shadow: var(--m3-elevation-2);
