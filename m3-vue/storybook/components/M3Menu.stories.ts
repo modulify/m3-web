@@ -11,8 +11,24 @@ import { M3Menu, M3MenuItem } from '@/components/menu'
 import { localize } from '../i18n'
 
 const messages = {
-  'en-US': { open: 'Open menu', first: 'Edit profile', second: 'Favorite', third: 'Archive', more: 'More actions' },
-  'ru-RU': { open: 'Открыть меню', first: 'Изменить профиль', second: 'Избранное', third: 'Архивировать', more: 'Другие действия' },
+  'en-US': {
+    first: 'Edit profile',
+    more: 'More actions',
+    open: 'Open menu',
+    personal: 'Personal',
+    second: 'Favorite',
+    third: 'Archive',
+    work: 'Work',
+  },
+  'ru-RU': {
+    first: 'Изменить профиль',
+    more: 'Другие действия',
+    open: 'Открыть меню',
+    personal: 'Личный',
+    second: 'Избранное',
+    third: 'Архивировать',
+    work: 'Рабочий',
+  },
 }
 
 const meta = {
@@ -93,12 +109,16 @@ export const WithLeadingAndTrailingContent: Story = {
                 <M3MenuItem>
                     <template #leading><M3Icon name="edit" /></template>
                     {{ text.first }}
-                    <template #trailing><M3Icon name="chevron_right" /></template>
+                    <template #submenu>
+                        <M3MenuItem>{{ text.personal }}</M3MenuItem>
+                        <M3MenuItem>{{ text.work }}</M3MenuItem>
+                    </template>
                 </M3MenuItem>
-                <M3MenuItem>
+                <M3MenuItem selection="single" selected>
                     <template #leading><M3Icon name="favorite" /></template>
                     {{ text.second }}
                 </M3MenuItem>
+                <M3MenuItem disabled>{{ text.third }}</M3MenuItem>
             </M3Menu>
         </div>
     `,
