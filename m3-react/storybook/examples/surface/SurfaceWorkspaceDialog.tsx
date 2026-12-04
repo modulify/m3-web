@@ -1,4 +1,4 @@
-import type { CSSProperties, FC } from 'react'
+import type { FC } from 'react'
 
 import type { StorybookLocale } from '../../i18n'
 
@@ -8,10 +8,6 @@ import { M3Button } from '@/components/button'
 import { M3Surface, M3SurfacePanel } from '@/components/surface'
 
 import { localize } from '../../i18n'
-
-const panelStyle = {
-  padding: '18px',
-} satisfies CSSProperties
 
 const SurfaceWorkspaceDialog: FC<{ locale: StorybookLocale }> = ({ locale }) => {
   const text = localize(locale, {
@@ -51,45 +47,39 @@ const SurfaceWorkspaceDialog: FC<{ locale: StorybookLocale }> = ({ locale }) => 
   const [opened, setOpened] = useState(false)
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'linear-gradient(180deg, var(--m3-sys-surface) 0%, var(--m3-sys-surface-container-low) 100%)',
-      color: 'var(--m3-sys-on-surface)',
-      padding: '24px',
-      boxSizing: 'border-box',
-    }}
-    >
+    <div className="surface-workspace-dialog">
       <M3SurfacePanel
         fillHeight={false}
-        height={84}
         rounding={24}
         variant="surface-container"
         elevation={0}
-        style={{ ...panelStyle, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+        className="surface-workspace-dialog__topbar"
       >
-        <div>
-          <strong style={{ display: 'block', marginBottom: '6px' }}>{text.heading}</strong>
-          <span style={{ fontSize: '13px', opacity: 0.82 }}>{text.description}</span>
-        </div>
+        <div className="surface-workspace-dialog__topbar-content">
+          <div>
+            <strong>{text.heading}</strong>
+            <p>{text.description}</p>
+          </div>
 
-        <M3Button onClick={() => setOpened(true)}>
-          {text.archiveProject}
-        </M3Button>
+          <M3Button onClick={() => setOpened(true)}>
+            {text.archiveProject}
+          </M3Button>
+        </div>
       </M3SurfacePanel>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px', marginTop: '16px' }}>
-        <M3SurfacePanel rounding={20} variant="surface-container-lowest" elevation={0} style={panelStyle}>
-          <h3 style={{ margin: '0 0 8px' }}>{text.overview}</h3>
-          <p style={{ margin: 0 }}>{text.overviewText}</p>
+      <div className="surface-workspace-dialog__summary">
+        <M3SurfacePanel rounding={20} variant="surface-container-lowest" elevation={0} className="surface-workspace-dialog__panel">
+          <h3>{text.overview}</h3>
+          <p>{text.overviewText}</p>
         </M3SurfacePanel>
 
-        <M3SurfacePanel rounding={20} variant="surface-container-low" elevation={1} style={panelStyle}>
-          <h3 style={{ margin: '0 0 8px' }}>{text.activity}</h3>
-          <p style={{ margin: 0 }}>{text.tasks}</p>
+        <M3SurfacePanel rounding={20} variant="surface-container-low" elevation={1} className="surface-workspace-dialog__panel">
+          <h3>{text.activity}</h3>
+          <p>{text.tasks}</p>
         </M3SurfacePanel>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '16px', marginTop: '16px' }}>
+      <div className="surface-workspace-dialog__grid">
         {text.cards.map(label => (
           <M3SurfacePanel
             key={label}
@@ -98,10 +88,10 @@ const SurfaceWorkspaceDialog: FC<{ locale: StorybookLocale }> = ({ locale }) => 
             rounding={18}
             variant="surface-container-low"
             elevation={1}
-            style={panelStyle}
+            className="surface-workspace-dialog__panel"
           >
-            <h3 style={{ margin: '0 0 8px' }}>{label}</h3>
-            <p style={{ margin: 0 }}>{text.cardText}</p>
+            <h3>{label}</h3>
+            <p>{text.cardText}</p>
           </M3SurfacePanel>
         ))}
       </div>
@@ -113,37 +103,39 @@ const SurfaceWorkspaceDialog: FC<{ locale: StorybookLocale }> = ({ locale }) => 
         fillWidth={false}
         fillHeight={false}
         width={520}
+        maxWidth="calc(100vw - 48px)"
         insetTop={24}
         insetBottom={24}
         rounding={28}
         elevation={3}
         variant="surface-container-high"
-        style={{ padding: '24px' }}
         onToggle={setOpened}
         onDismiss={() => setOpened(false)}
       >
-        <h3 style={{ margin: '0 0 12px' }}>{text.decision}</h3>
-        <p style={{ margin: '0 0 12px' }}>{text.decisionText}</p>
+        <div className="surface-workspace-dialog__dialog-content">
+          <h3>{text.decision}</h3>
+          <p>{text.decisionText}</p>
 
-        <M3SurfacePanel
-          fillHeight={false}
-          height={92}
-          rounding={18}
-          variant="surface-container"
-          elevation={0}
-          style={{ ...panelStyle, marginBottom: '16px' }}
-        >
-          {text.retention}
-        </M3SurfacePanel>
+          <M3SurfacePanel
+            fillHeight={false}
+            height={92}
+            rounding={18}
+            variant="surface-container"
+            elevation={0}
+            className="surface-workspace-dialog__notice"
+          >
+            {text.retention}
+          </M3SurfacePanel>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
-          <M3Button appearance="text" onClick={() => setOpened(false)}>
-            {text.cancel}
-          </M3Button>
+          <div className="surface-workspace-dialog__actions">
+            <M3Button appearance="text" onClick={() => setOpened(false)}>
+              {text.cancel}
+            </M3Button>
 
-          <M3Button appearance="filled" onClick={() => setOpened(false)}>
-            {text.archive}
-          </M3Button>
+            <M3Button appearance="filled" onClick={() => setOpened(false)}>
+              {text.archive}
+            </M3Button>
+          </div>
         </div>
       </M3Surface>
     </div>

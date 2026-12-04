@@ -1,4 +1,4 @@
-import type { CSSProperties, FC } from 'react'
+import type { FC } from 'react'
 import type { M3SelectOption } from '@/components/select'
 
 import type { StorybookLocale } from '../../i18n'
@@ -14,10 +14,6 @@ import { M3TextField } from '@/components/text-field'
 import { localize } from '../../i18n'
 
 type Priority = 'low' | 'normal' | 'high'
-
-const panelStyle = {
-  padding: '18px',
-} satisfies CSSProperties
 
 const SurfaceInspectorSheet: FC<{ locale: StorybookLocale }> = ({ locale }) => {
   const text = localize(locale, {
@@ -65,33 +61,27 @@ const SurfaceInspectorSheet: FC<{ locale: StorybookLocale }> = ({ locale }) => {
   const [notes, setNotes] = useState(text.notesValue)
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'linear-gradient(180deg, var(--m3-sys-surface) 0%, var(--m3-sys-surface-container-low) 100%)',
-      color: 'var(--m3-sys-on-surface)',
-      padding: '24px',
-      boxSizing: 'border-box',
-    }}
-    >
+    <div className="surface-inspector-sheet">
       <M3SurfacePanel
         fillHeight={false}
-        height={84}
         rounding={24}
         variant="surface-container"
         elevation={0}
-        style={{ ...panelStyle, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+        className="surface-inspector-sheet__topbar"
       >
-        <div>
-          <strong style={{ display: 'block', marginBottom: '6px' }}>{text.heading}</strong>
-          <span style={{ fontSize: '13px', opacity: 0.82 }}>{text.description}</span>
-        </div>
+        <div className="surface-inspector-sheet__topbar-content">
+          <div>
+            <strong>{text.heading}</strong>
+            <p>{text.description}</p>
+          </div>
 
-        <M3Button appearance="tonal" onClick={() => setOpened(true)}>
-          {text.open}
-        </M3Button>
+          <M3Button appearance="tonal" onClick={() => setOpened(true)}>
+            {text.open}
+          </M3Button>
+        </div>
       </M3SurfacePanel>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '16px', marginTop: '16px' }}>
+      <div className="surface-inspector-sheet__grid">
         {text.cards.map(label => (
           <M3SurfacePanel
             key={label}
@@ -100,10 +90,10 @@ const SurfaceInspectorSheet: FC<{ locale: StorybookLocale }> = ({ locale }) => {
             rounding={18}
             variant="surface-container-low"
             elevation={1}
-            style={panelStyle}
+            className="surface-inspector-sheet__panel"
           >
-            <h3 style={{ margin: '0 0 8px' }}>{label}</h3>
-            <p style={{ margin: 0 }}>{text.cardDescription}</p>
+            <h3>{label}</h3>
+            <p>{text.cardDescription}</p>
           </M3SurfacePanel>
         ))}
       </div>
@@ -114,6 +104,7 @@ const SurfaceInspectorSheet: FC<{ locale: StorybookLocale }> = ({ locale }) => {
         anchor="end"
         fillWidth={false}
         width={360}
+        maxWidth="100vw"
         insetTop={0}
         insetRight={0}
         insetBottom={0}
@@ -132,44 +123,42 @@ const SurfaceInspectorSheet: FC<{ locale: StorybookLocale }> = ({ locale }) => {
           <div className="m3-side-sheet__title">{text.title}</div>
 
           <div className="m3-side-sheet__affordance">
-            <M3Button appearance="standard" width="medium" onClick={() => setOpened(false)}>
+            <M3Button appearance="standard" width="medium" aria-label={text.dismiss} onClick={() => setOpened(false)}>
               <M3Icon name="close" />
             </M3Button>
           </div>
         </header>
 
         <div className="m3-side-sheet__content">
-          <div style={{ display: 'grid', gap: '16px', width: '100%', padding: '0 24px 24px' }}>
-            <p style={{ margin: 0 }}>{text.sheetDescription}</p>
+          <div className="surface-inspector-sheet__form">
+            <p>{text.sheetDescription}</p>
 
-            <div style={{ display: 'grid', gap: '12px' }}>
-              <M3TextField
-                value={owner}
-                label={text.owner}
-                outlined={true}
-                onUpdate={setOwner}
-              />
+            <M3TextField
+              value={owner}
+              label={text.owner}
+              outlined={true}
+              onUpdate={setOwner}
+            />
 
-              <M3Select<Priority>
-                value={priority}
-                label={text.priority}
-                options={priorityOptions}
-                outlined={true}
-                onUpdate={setPriority}
-              />
+            <M3Select<Priority>
+              value={priority}
+              label={text.priority}
+              options={priorityOptions}
+              outlined={true}
+              onUpdate={setPriority}
+            />
 
-              <M3TextField
-                value={notes}
-                label={text.notes}
-                outlined={true}
-                multiline={true}
-                onUpdate={setNotes}
-              />
-            </div>
+            <M3TextField
+              value={notes}
+              label={text.notes}
+              outlined={true}
+              multiline={true}
+              onUpdate={setNotes}
+            />
           </div>
         </div>
 
-        <footer className="m3-side-sheet__footer" style={{ justifyContent: 'flex-end' }}>
+        <footer className="m3-side-sheet__footer surface-inspector-sheet__actions">
           <M3Button appearance="text" onClick={() => setOpened(false)}>
             {text.dismiss}
           </M3Button>
