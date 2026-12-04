@@ -16,18 +16,20 @@ const messages = {
     editProfile: 'Edit profile',
     favorite: 'Favorite',
     items: ['Item 1', 'Item 2', 'Item 3'],
-    open: 'Open menu',
-    selected: 'Selected',
     more: 'More actions',
+    open: 'Open menu',
+    personal: 'Personal',
+    work: 'Work',
   },
   'ru-RU': {
     archive: 'Архивировать',
     editProfile: 'Изменить профиль',
     favorite: 'Избранное',
     items: ['Пункт 1', 'Пункт 2', 'Пункт 3'],
-    open: 'Открыть меню',
-    selected: 'Выбрано',
     more: 'Другие действия',
+    open: 'Открыть меню',
+    personal: 'Личный',
+    work: 'Рабочий',
   },
 }
 
@@ -43,7 +45,7 @@ const M3MenuStory = ({ locale, target: _target, ...args }: M3MenuProps & { local
   }, [])
 
   return (
-    <div style={{ minHeight: '220px', minWidth: '240px' }}>
+    <div style={{ minHeight: '260px', minWidth: '360px' }}>
       <M3Button effects={[bindTarget]} aria-haspopup="menu" aria-expanded={open}>
         {text.open}
       </M3Button>
@@ -147,7 +149,7 @@ export const WithLeadingAndTrailingContent: Story = {
     }, [])
 
     return (
-      <div style={{ minHeight: '220px', minWidth: '280px' }}>
+      <div style={{ minHeight: '260px', minWidth: '360px' }}>
         <M3Button effects={[bindTarget]} aria-haspopup="menu" aria-expanded={open}>
           {text.open}
         </M3Button>
@@ -162,6 +164,10 @@ export const WithLeadingAndTrailingContent: Story = {
               <M3Icon name="edit" />
             </M3MenuItem.Leading>
             {text.editProfile}
+            <M3MenuItem.Submenu>
+              <M3MenuItem>{text.personal}</M3MenuItem>
+              <M3MenuItem>{text.work}</M3MenuItem>
+            </M3MenuItem.Submenu>
           </M3MenuItem>
 
           <M3MenuItem selection="single" selected={true}>
@@ -169,9 +175,6 @@ export const WithLeadingAndTrailingContent: Story = {
               <M3Icon name="favorite" />
             </M3MenuItem.Leading>
             {text.favorite}
-            <M3MenuItem.Trailing>
-              <span style={{ fontSize: '12px' }}>{text.selected}</span>
-            </M3MenuItem.Trailing>
           </M3MenuItem>
 
           <M3MenuItem disabled={true}>
