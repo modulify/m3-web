@@ -6,7 +6,16 @@
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://modulify.github.io/m3-web/)
 
 `m3-web` is a monorepo for a Material Design 3 component library for web.
+
+## Design direction
+
+The project strictly follows the [Material 3 Expressive guidelines](https://m3.material.io/).
+It does not retain components marked there as deprecated or no longer recommended.
+When baseline Material 3 guidance conflicts with Material 3 Expressive, the
+Expressive guidance takes precedence.
+
 The project builds a shared UI foundation for two platforms (`React` and `Vue`) with a focus on:
+
 - consistent public API across platforms,
 - verifiable quality (lint, tests, Storybook),
 - practical engineering readiness for reuse and publishing.
