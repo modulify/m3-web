@@ -10,23 +10,26 @@ import { useCollection } from './collection'
 
 type Methods = ReturnType<typeof useCollection>
 
-const M3PlaneTooltipCollector = defineComponent({
-  name: 'M3PlaneTooltipCollector',
+const M3PlainTooltipCollector = defineComponent({
+  name: 'M3PlainTooltipCollector',
 
   setup (_, { expose }) {
     const collection = ref([] as [Element, Entry][])
 
     expose(useCollection(collection))
 
-    return () => collection.value.map(([el, { content, options }]) => {
+    return () => collection.value.map(([el, { id, content, options }]) => {
       return content ? h(M3Popper, {
-        targetTriggers: ['hover'],
-        delay: { hide: 150 },
+        targetTriggers: ['hover', 'focus', 'hold'],
+        delay: { hide: 1500 },
+        placement: 'top',
+        offsetMainAxis: 4,
         ...options,
-        class: [options.class, { 'm3-plane-tooltip': true }],
+        id,
+        class: [options.class, 'm3-plain-tooltip'],
         role: 'tooltip',
         target: ref(el),
-        'onUpdate:shown': (shown: boolean) => el.classList.toggle('m3-plane-tooltip-target_active', shown),
+        'onUpdate:shown': (shown: boolean) => el.classList.toggle('m3-plain-tooltip-target_active', shown),
       }, {
         default: () => render(content),
       }) : undefined
@@ -34,6 +37,6 @@ const M3PlaneTooltipCollector = defineComponent({
   },
 })
 
-export type M3PlaneTooltipCollectorMethods = Methods
+export type M3PlainTooltipCollectorMethods = Methods
 
-export default M3PlaneTooltipCollector
+export default M3PlainTooltipCollector

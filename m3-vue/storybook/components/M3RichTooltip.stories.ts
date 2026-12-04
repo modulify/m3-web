@@ -30,11 +30,16 @@ type Story = StoryObj<typeof meta>
 const openPopup = async (
   canvasElement: HTMLElement,
   role: 'dialog' | 'tooltip',
-  accessibleName?: RegExp
+  accessibleName?: RegExp,
+  trigger: 'click' | 'hover' = 'click'
 ) => {
   const canvas = within(canvasElement)
 
-  await userEvent.click(canvas.getAllByRole('button')[0])
+  if (trigger === 'hover') {
+    await userEvent.hover(canvas.getAllByRole('button')[0])
+  } else {
+    await userEvent.click(canvas.getAllByRole('button')[0])
+  }
 
   const popup = await within(document.body).findByRole(role, accessibleName ? { name: accessibleName } : {})
 
@@ -74,5 +79,5 @@ export const ShortcutHint: Story = {
     setup: () => ({ locale: resolveStorybookLocale(globals.locale) }),
     template: '<ShortcutTooltip :locale="locale" />',
   }),
-  play: ({ canvasElement }) => openPopup(canvasElement, 'tooltip'),
+  play: ({ canvasElement }) => openPopup(canvasElement, 'tooltip', undefined, 'hover'),
 }

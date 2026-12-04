@@ -107,6 +107,30 @@ describe('m3-react/popper e2e', () => {
     vi.restoreAllMocks()
   })
 
+  test('does not finish opening when positioning finds the reference hidden', async () => {
+    target = document.createElement('button')
+    target.textContent = 'Hidden trigger'
+    target.style.position = 'fixed'
+    target.style.left = '-10000px'
+    document.body.append(target)
+
+    const popperRef = createRef<M3PopperExposed>()
+    const onHide = vi.fn()
+    const onToggle = vi.fn()
+    const view = render(
+      <M3Popper ref={popperRef} target={target} overflow={['hide']} onHide={onHide} onToggle={onToggle}>
+        <span>Popover</span>
+      </M3Popper>
+    )
+    unmount = view.unmount
+
+    act(() => popperRef.current!.show(true))
+
+    await waitFor(() => expect(onHide).toHaveBeenCalled())
+    expect(onToggle).not.toHaveBeenCalledWith(true)
+    expect(document.body.querySelector('.m3-popper_shown')).toBeNull()
+  })
+
   test('applies bottom placement geometry with main axis offset', async () => {
     target = document.createElement('button')
     document.body.append(target)
@@ -187,6 +211,41 @@ describe('m3-react/popper e2e', () => {
     await waitFor(() => {
       expectTransform(positioner, x, 70)
       expect(positioner.style.position).toBe('absolute')
+    })
+  })
+
+  test('shifts a popper near the viewport edge in configured steps', async () => {
+    target = document.createElement('button')
+    target.style.position = 'fixed'
+    target.style.left = `${window.innerWidth - 62}px`
+    target.style.top = '70px'
+    target.style.width = '40px'
+    document.body.append(target)
+
+    const mounted = render(
+      <M3Popper
+        target={target}
+        shown={true}
+        placement="bottom-start"
+        overflow={['shift']}
+        shiftStep={8}
+        detachTimeout={null}
+      >
+        <div style={{ width: 312 }}>Popper content</div>
+      </M3Popper>
+    )
+    unmount = mounted.unmount
+
+    const { positioner } = await waitForPopper()
+
+    await waitFor(() => {
+      const targetLeft = target!.getBoundingClientRect().left
+      const positionerBox = positioner.getBoundingClientRect()
+      const shift = Math.round(targetLeft - positionerBox.left)
+
+      expect(shift).toBeGreaterThan(0)
+      expect(shift % 8).toBe(0)
+      expect(positionerBox.right).toBeLessThanOrEqual(window.innerWidth - 12)
     })
   })
 

@@ -36,7 +36,7 @@ const DeleteTooltip: FC<{ locale: StorybookLocale }> = ({ locale }) => {
         {text.delete}
       </M3Button>
 
-      <M3RichTooltip id={tooltipId} target={target} hideOnMissClick={true}>
+      <M3RichTooltip id={tooltipId} target={target} persistent>
         <M3RichTooltip.Heading>
           {text.heading}
         </M3RichTooltip.Heading>

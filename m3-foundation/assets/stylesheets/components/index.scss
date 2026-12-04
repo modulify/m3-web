@@ -12,12 +12,14 @@
 @use 'dialog';
 @use 'divider';
 @use 'fab-button';
+@use 'fab-menu';
 @use 'icon';
 @use 'layer';
+@use 'loading-indicator';
 @use 'list';
 @use 'menu';
 @use 'navigation';
-@use 'plane-tooltip';
+@use 'plain-tooltip';
 @use 'popper';
 @use 'progress';
 @use 'radio';
@@ -35,4 +37,5 @@
 @use 'switch';
 @use 'tabs';
 @use 'text-field';
+@use 'time-picker';
 @use 'toolbar';
