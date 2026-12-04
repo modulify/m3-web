@@ -7,9 +7,8 @@
     >
         <M3SurfacePanel
             :fill-height="false"
-            :height="72"
             :elevation="0"
-            class="p-4"
+            class="surface-side-sheet-window__topbar p-4"
             variant="surface-container"
         >
             <div class="surface-side-sheet-window__topbar-content">
@@ -624,6 +623,8 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
+
 .surface-side-sheet-window {
     --surface-scene-bg-0: var(--m3-sys-surface, var(--md-sys-color-surface, #fef7ff));
     --surface-scene-bg-1: var(--m3-sys-surface-container-low, var(--md-sys-color-surface-container-low, #f7f2fa));
@@ -640,6 +641,10 @@ onBeforeUnmount(() => {
     color: var(--m3-sys-on-surface, var(--md-sys-color-on-surface, #1d1b20));
 }
 
+.surface-side-sheet-window__topbar {
+    min-block-size: 72px;
+}
+
 .surface-side-sheet-window__topbar-content {
     display: flex;
     align-items: center;
@@ -649,29 +654,23 @@ onBeforeUnmount(() => {
 
 .surface-side-sheet-window__topbar-content strong {
     display: block;
-    font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.label-large;
 }
 
 .surface-side-sheet-window__topbar-content p {
     margin-block: 4px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
     opacity: 0.82;
 }
 
 .surface-side-sheet-window__body {
     display: flex;
-    block-size: calc(100vh - 72px);
-    padding-inline-start: var(--m3-navigation-rail-width, 80px);
+    block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+    padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-    .surface-side-sheet-window__body {
-        padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-    }
-}
-
-:global(.surface-side-sheet-window__nav.m3-navigation) {
+:global(.surface-side-sheet-window__nav.m3-navigation:not(.m3-navigation_bar)) {
     inset-block-start: 72px;
     block-size: calc(100vh - 72px);
 }
@@ -692,12 +691,12 @@ onBeforeUnmount(() => {
 .surface-side-sheet-window__header-card h3 {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 .surface-side-sheet-window__header-card p {
     margin: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 .surface-side-sheet-window__layout {
@@ -729,7 +728,7 @@ onBeforeUnmount(() => {
 .surface-side-sheet-window__content-grid p {
     margin-block: 6px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 :global(.surface-side-sheet-window__modal-header) {
@@ -749,7 +748,7 @@ onBeforeUnmount(() => {
 
 :global(.surface-side-sheet-window__modal-header h3) {
     margin: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 :global(.surface-side-sheet-window__modal-actions) {
@@ -765,7 +764,7 @@ onBeforeUnmount(() => {
 :global(.surface-side-sheet-window__sheet p) {
     margin-block: 8px 0;
     margin-inline: 0;
-    font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-medium;
 }
 
 :global(.surface-side-sheet-window__panel-content) {
@@ -811,5 +810,26 @@ onBeforeUnmount(() => {
 .surface-side-sheet-window__form-actions_window {
     grid-column: 1 / -1;
     justify-content: flex-end;
+}
+@media (max-width: 600px) {
+    .surface-side-sheet-window__topbar {
+        min-block-size: 96px;
+    }
+
+    .surface-side-sheet-window__topbar-content p {
+        display: none;
+    }
+
+    .surface-side-sheet-window__body {
+        block-size: calc(100vh - 96px - var(--m3-navigation-content-inset-block-end, 0px));
+    }
+
+    .surface-side-sheet-window__layout {
+        overflow: auto;
+    }
+
+    .surface-side-sheet-window__content-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>

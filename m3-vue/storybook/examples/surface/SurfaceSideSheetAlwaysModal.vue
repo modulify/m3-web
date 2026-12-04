@@ -364,7 +364,9 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
+
 .surface-side-sheet {
     --surface-scene-bg-0: var(--m3-sys-surface, var(--md-sys-color-surface, #fef7ff));
     --surface-scene-bg-1: var(--m3-sys-surface-container-low, var(--md-sys-color-surface-container-low, #f7f2fa));
@@ -391,29 +393,23 @@ onBeforeUnmount(() => {
 
 .surface-side-sheet__topbar-content strong {
     display: block;
-    font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.label-large;
 }
 
 .surface-side-sheet__topbar-content p {
     margin-block: 4px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
     opacity: 0.82;
 }
 
 .surface-side-sheet__body {
     display: flex;
-    block-size: calc(100vh - 72px);
-    padding-inline-start: var(--m3-navigation-rail-width, 80px);
+    block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+    padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-    .surface-side-sheet__body {
-        padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-    }
-}
-
-:global(.surface-side-sheet__nav.m3-navigation) {
+:global(.surface-side-sheet__nav.m3-navigation:not(.m3-navigation_bar)) {
     inset-block-start: 72px;
     block-size: calc(100vh - 72px);
 }
@@ -434,12 +430,12 @@ onBeforeUnmount(() => {
 .surface-side-sheet__header-card h3 {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 .surface-side-sheet__header-card p {
     margin: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 .surface-side-sheet__layout {
@@ -471,13 +467,13 @@ onBeforeUnmount(() => {
 .surface-side-sheet__content-grid p {
     margin-block: 6px 0;
     margin-inline: 0;
-    font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-small;
 }
 
 :global(.surface-side-sheet__sheet h3) {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.title-medium;
 }
 
 :global(.surface-side-sheet__sheet_modal) {
@@ -498,14 +494,39 @@ onBeforeUnmount(() => {
 :global(.surface-side-sheet__sheet p) {
     margin-block: 0 8px;
     margin-inline: 0;
-    font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.body-medium;
 }
 
 :global(.surface-side-sheet__sheet .surface-side-sheet__meta) {
     margin-block-start: 14px;
-    font: 600 11px/1.2 'Trebuchet MS', 'Segoe UI', sans-serif;
+    @include m3-typography.label-small;
     letter-spacing: 0.04em;
     opacity: 0.76;
     text-transform: uppercase;
+}
+@media (max-width: 600px) {
+    .surface-side-sheet__topbar-content p {
+        display: none;
+    }
+
+    .surface-side-sheet__content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .surface-side-sheet__layout {
+        flex-wrap: wrap;
+        overflow: auto;
+    }
+
+    .surface-side-sheet__content-grid,
+    .surface-side-sheet__docked-host {
+        flex: 0 0 100%;
+    }
+
+    .surface-side-sheet__docked-host {
+        min-block-size: 280px;
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--surface-border);
+    }
 }
 </style>

@@ -2,7 +2,6 @@
     <div class="surface-workspace-dialog">
         <M3SurfacePanel
             :fill-height="false"
-            :height="84"
             :rounding="24"
             :elevation="0"
             class="surface-workspace-dialog__topbar"
@@ -10,7 +9,8 @@
         >
             <div class="surface-workspace-dialog__topbar-content">
                 <div>
-                    <strong>{{ text.heading }}</strong><p>{{ text.description }}</p>
+                    <strong>{{ text.heading }}</strong>
+                    <p>{{ text.description }}</p>
                 </div>
 
                 <M3Button @click="opened = true">
@@ -26,7 +26,8 @@
                 class="surface-workspace-dialog__panel"
                 variant="surface-container-lowest"
             >
-                <h3>{{ text.overview }}</h3><p>{{ text.overviewText }}</p>
+                <h3>{{ text.overview }}</h3>
+                <p>{{ text.overviewText }}</p>
             </M3SurfacePanel>
 
             <M3SurfacePanel
@@ -35,7 +36,8 @@
                 class="surface-workspace-dialog__panel"
                 variant="surface-container-low"
             >
-                <h3>{{ text.activity }}</h3><p>{{ text.tasks }}</p>
+                <h3>{{ text.activity }}</h3>
+                <p>{{ text.tasks }}</p>
             </M3SurfacePanel>
         </div>
 
@@ -64,34 +66,37 @@
             :inset-bottom="24"
             :rounding="28"
             :elevation="3"
+            max-width="calc(100vw - 48px)"
             mode="modal"
             anchor="center"
-            class="surface-workspace-dialog__dialog"
             variant="surface-container-high"
             @update:shown="opened = $event"
             @dismiss="opened = false"
         >
-            <h3>{{ text.decision }}</h3><p>{{ text.decisionText }}</p>
+            <div class="surface-workspace-dialog__dialog-content">
+                <h3>{{ text.decision }}</h3>
+                <p>{{ text.decisionText }}</p>
 
-            <M3SurfacePanel
-                :fill-height="false"
-                :height="92"
-                :rounding="18"
-                :elevation="0"
-                class="surface-workspace-dialog__notice"
-                variant="surface-container"
-            >
-                {{ text.retention }}
-            </M3SurfacePanel>
+                <M3SurfacePanel
+                    :fill-height="false"
+                    :height="92"
+                    :rounding="18"
+                    :elevation="0"
+                    class="surface-workspace-dialog__notice"
+                    variant="surface-container"
+                >
+                    {{ text.retention }}
+                </M3SurfacePanel>
 
-            <div class="surface-workspace-dialog__actions">
-                <M3Button appearance="text" @click="opened = false">
-                    {{ text.cancel }}
-                </M3Button>
+                <div class="surface-workspace-dialog__actions">
+                    <M3Button appearance="text" @click="opened = false">
+                        {{ text.cancel }}
+                    </M3Button>
 
-                <M3Button appearance="filled" @click="opened = false">
-                    {{ text.archive }}
-                </M3Button>
+                    <M3Button appearance="filled" @click="opened = false">
+                        {{ text.archive }}
+                    </M3Button>
+                </div>
             </div>
         </M3Surface>
     </div>
@@ -146,7 +151,9 @@ const text = localize(props.locale, {
 const opened = ref(false)
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
+
 .surface-workspace-dialog {
     min-block-size: 100vh;
     padding: 24px;
@@ -156,9 +163,12 @@ const opened = ref(false)
 }
 
 .surface-workspace-dialog__topbar,
-.surface-workspace-dialog__panel,
-.surface-workspace-dialog__notice {
+.surface-workspace-dialog__panel {
     padding: 18px;
+}
+
+.surface-workspace-dialog__topbar {
+    min-block-size: 84px;
 }
 
 .surface-workspace-dialog__topbar-content {
@@ -166,20 +176,26 @@ const opened = ref(false)
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+
+    @media (max-width: 600px) {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
 }
 
 .surface-workspace-dialog__topbar-content strong {
     display: block;
     margin-block-end: 6px;
+    @include m3-typography.title-small;
 }
 
 .surface-workspace-dialog__topbar-content p,
 .surface-workspace-dialog__panel p,
-.surface-workspace-dialog__dialog p {
+.surface-workspace-dialog__dialog-content p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.45;
-    opacity: 0.82;
+    color: var(--m3-sys-on-surface-variant);
+    @include m3-typography.body-medium;
 }
 
 .surface-workspace-dialog__summary {
@@ -187,6 +203,10 @@ const opened = ref(false)
     grid-template-columns: 2fr 1fr;
     gap: 16px;
     margin-block-start: 16px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
 }
 
 .surface-workspace-dialog__grid {
@@ -194,26 +214,43 @@ const opened = ref(false)
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-block-start: 16px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
 }
 
 .surface-workspace-dialog__panel h3,
-.surface-workspace-dialog__dialog h3 {
+.surface-workspace-dialog__dialog-content h3 {
     margin-block: 0 8px;
     margin-inline: 0;
+    @include m3-typography.title-large;
 }
 
-.surface-workspace-dialog__dialog {
+.surface-workspace-dialog__dialog-content {
     padding: 24px;
 }
 
-.surface-workspace-dialog__notice {
+.surface-workspace-dialog__dialog-content h3 {
+    margin: 0;
+    @include m3-typography.headline-small;
+}
+
+.surface-workspace-dialog__dialog-content p {
     margin-block-start: 16px;
+}
+
+.surface-workspace-dialog__notice {
+    padding: 18px;
+    margin-block-start: 24px;
+    color: var(--m3-sys-on-surface-variant);
+    @include m3-typography.body-medium;
 }
 
 .surface-workspace-dialog__actions {
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
-    margin-block-start: 16px;
+    gap: 8px;
+    margin-block-start: 24px;
 }
 </style>
