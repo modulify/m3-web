@@ -251,7 +251,7 @@ const SurfaceNestedDialogsChain: FC<{ locale: StorybookLocale }> = ({ locale }) 
 
       <M3Navigation
         className="surface-dialog-chain__nav"
-        appearance="rail"
+        appearance="auto"
         alignment="top"
       >
         <M3NavigationTab

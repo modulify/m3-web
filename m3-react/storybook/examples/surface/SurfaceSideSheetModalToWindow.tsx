@@ -317,9 +317,8 @@ const SurfaceSideSheetModalToWindow: FC<{ locale: StorybookLocale }> = ({ locale
       data-testid="surface-window-root"
     >
       <M3SurfacePanel
-        className="p-4"
+        className="surface-side-sheet-window__topbar p-4"
         fillHeight={false}
-        height={72}
         variant="surface-container"
         elevation={0}
       >

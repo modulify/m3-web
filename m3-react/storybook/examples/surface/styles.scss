@@ -1,4 +1,5 @@
 @use '@modulify/m3-foundation/assets/stylesheets/basics/motion' as m3-motion;
+@use '@modulify/m3-foundation/assets/stylesheets/basics/typography' as m3-typography;
 
 .surface-card-page {
   --surface-scene-bg-0: var(--m3-sys-surface, var(--md-sys-color-surface, #fef7ff));
@@ -31,29 +32,23 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-card-page__topbar-content strong {
   display: block;
-  font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.label-large;
 }
 
 .surface-card-page__topbar-content p {
   margin-block: 4px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
   opacity: 0.8;
 }
 
 .surface-card-page__body {
   display: flex;
-  block-size: calc(100vh - 72px);
-  padding-inline-start: var(--m3-navigation-rail-width, 80px);
+  block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+  padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-  .surface-card-page__body {
-    padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-  }
-}
-
-.surface-card-page__nav.m3-navigation {
+.surface-card-page__nav.m3-navigation:not(.m3-navigation_bar) {
   inset-block-start: 72px;
   block-size: calc(100vh - 72px);
 }
@@ -75,12 +70,12 @@ html.m3-theme-dark .surface-card-page {
 .surface-card-page__header-card h3 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-card-page__header-card p {
   margin: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-card-page__canvas {
@@ -107,7 +102,7 @@ html.m3-theme-dark .surface-card-page {
 .surface-card-page__grid p {
   margin-block: 6px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-card-page__origin-slot {
@@ -170,13 +165,13 @@ html.m3-theme-dark .surface-card-page {
 .surface-card-page__morph-surface h3 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 18px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-large;
 }
 
 .surface-card-page__morph-surface p {
   margin-block: 0 12px;
   margin-inline: 0;
-  font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-medium;
   max-inline-size: 70ch;
 }
 
@@ -203,23 +198,23 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-dialog-chain__topbar-content strong {
   display: block;
-  font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.label-large;
 }
 
 .surface-dialog-chain__topbar-content p {
   margin-block: 4px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
   opacity: 0.82;
 }
 
 .surface-dialog-chain__body {
   display: flex;
-  block-size: calc(100vh - 72px);
-  padding-inline-start: var(--m3-navigation-rail-width, 80px);
+  block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+  padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-.surface-dialog-chain__nav.m3-navigation {
+.surface-dialog-chain__nav.m3-navigation:not(.m3-navigation_bar) {
   inset-block-start: 72px;
   block-size: calc(100vh - 72px);
 }
@@ -241,12 +236,12 @@ html.m3-theme-dark .surface-card-page {
 .surface-dialog-chain__workspace h4 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-dialog-chain__workspace p {
   margin: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-dialog-chain__canvas {
@@ -285,13 +280,13 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-dialog-chain__dialog-head h3 {
   margin: 0;
-  font: 700 18px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-large;
 }
 
 .surface-dialog-chain__dialog p {
   margin-block: 8px 0;
   margin-inline: 0;
-  font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-medium;
 }
 
 .surface-dialog-chain__dialog-actions {
@@ -329,29 +324,23 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-side-sheet__topbar-content strong {
   display: block;
-  font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.label-large;
 }
 
 .surface-side-sheet__topbar-content p {
   margin-block: 4px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
   opacity: 0.82;
 }
 
 .surface-side-sheet__body {
   display: flex;
-  block-size: calc(100vh - 72px);
-  padding-inline-start: var(--m3-navigation-rail-width, 80px);
+  block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+  padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-  .surface-side-sheet__body {
-    padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-  }
-}
-
-.surface-side-sheet__nav.m3-navigation {
+.surface-side-sheet__nav.m3-navigation:not(.m3-navigation_bar) {
   inset-block-start: 72px;
   block-size: calc(100vh - 72px);
 }
@@ -372,12 +361,12 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet__header-card h3 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-side-sheet__header-card p {
   margin: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-side-sheet__layout {
@@ -409,7 +398,7 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet__content-grid p {
   margin-block: 6px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-side-sheet__docked-host {
@@ -435,7 +424,7 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet__sheet h3 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-side-sheet__sheet {
@@ -460,12 +449,12 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet__sheet p {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-medium;
 }
 
 .surface-side-sheet__sheet .surface-side-sheet__meta {
   margin-block-start: 14px;
-  font: 600 11px/1.2 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.label-small;
   letter-spacing: 0.04em;
   opacity: 0.76;
   text-transform: uppercase;
@@ -487,6 +476,10 @@ html.m3-theme-dark .surface-card-page {
   color: var(--m3-sys-on-surface, var(--md-sys-color-on-surface, #1d1b20));
 }
 
+.surface-side-sheet-window__topbar {
+  min-block-size: 72px;
+}
+
 .surface-side-sheet-window__topbar-content {
   display: flex;
   align-items: center;
@@ -496,29 +489,23 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-side-sheet-window__topbar-content strong {
   display: block;
-  font: 700 15px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.label-large;
 }
 
 .surface-side-sheet-window__topbar-content p {
   margin-block: 4px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
   opacity: 0.82;
 }
 
 .surface-side-sheet-window__body {
   display: flex;
-  block-size: calc(100vh - 72px);
-  padding-inline-start: var(--m3-navigation-rail-width, 80px);
+  block-size: calc(100vh - 72px - var(--m3-navigation-content-inset-block-end, 0px));
+  padding-inline-start: var(--m3-navigation-content-inset-inline-start, 80px);
 }
 
-@media (min-width: 1200px) {
-  .surface-side-sheet-window__body {
-    padding-inline-start: var(--m3-navigation-content-inset-inline-start);
-  }
-}
-
-.surface-side-sheet-window__nav.m3-navigation {
+.surface-side-sheet-window__nav.m3-navigation:not(.m3-navigation_bar) {
   inset-block-start: 72px;
   block-size: calc(100vh - 72px);
 }
@@ -539,12 +526,12 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet-window__header-card h3 {
   margin-block: 0 8px;
   margin-inline: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-side-sheet-window__header-card p {
   margin: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-side-sheet-window__layout {
@@ -576,7 +563,7 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet-window__content-grid p {
   margin-block: 6px 0;
   margin-inline: 0;
-  font: 400 12px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-small;
 }
 
 .surface-side-sheet-window__modal-header {
@@ -596,7 +583,7 @@ html.m3-theme-dark .surface-card-page {
 
 .surface-side-sheet-window__modal-header h3 {
   margin: 0;
-  font: 700 17px/1.3 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.title-medium;
 }
 
 .surface-side-sheet-window__modal-actions {
@@ -612,7 +599,7 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet-window__sheet p {
   margin-block: 8px 0;
   margin-inline: 0;
-  font: 400 13px/1.4 'Trebuchet MS', 'Segoe UI', sans-serif;
+  @include m3-typography.body-medium;
 }
 
 .surface-side-sheet-window__panel-content {
@@ -658,4 +645,274 @@ html.m3-theme-dark .surface-card-page {
 .surface-side-sheet-window__form-actions_window {
   grid-column: 1 / -1;
   justify-content: flex-end;
+}
+
+.surface-layer-stack {
+  min-block-size: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+  color: var(--m3-sys-on-surface);
+  background: var(--m3-sys-surface);
+}
+
+.surface-layer-stack__intro {
+  max-inline-size: 560px;
+}
+
+.surface-layer-stack__intro h1 {
+  margin-block: 0 16px;
+  @include m3-typography.headline-small;
+}
+
+.surface-layer-stack__intro p {
+  margin-block: 0 24px;
+  color: var(--m3-sys-on-surface-variant);
+  @include m3-typography.body-medium;
+}
+
+.surface-layer-stack__dialog {
+  padding: 24px;
+}
+
+.surface-layer-stack__dialog h2 {
+  margin: 0;
+  @include m3-typography.headline-small;
+}
+
+.surface-layer-stack__dialog p {
+  margin-block: 16px 0;
+  color: var(--m3-sys-on-surface-variant);
+  @include m3-typography.body-medium;
+}
+
+.surface-layer-stack__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 24px;
+}
+
+.surface-layer-stack__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 24px;
+}
+
+.surface-workspace-dialog {
+  min-block-size: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--m3-sys-on-surface);
+  background: linear-gradient(180deg, var(--m3-sys-surface) 0%, var(--m3-sys-surface-container-low) 100%);
+}
+
+.surface-workspace-dialog__topbar,
+.surface-workspace-dialog__panel {
+  padding: 18px;
+}
+
+.surface-workspace-dialog__topbar {
+  min-block-size: 84px;
+}
+
+.surface-workspace-dialog__topbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  @media (max-width: 600px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.surface-workspace-dialog__topbar-content strong {
+  display: block;
+  margin-block-end: 6px;
+  @include m3-typography.title-small;
+}
+
+.surface-workspace-dialog__topbar-content p,
+.surface-workspace-dialog__panel p,
+.surface-workspace-dialog__dialog-content p {
+  margin: 0;
+  color: var(--m3-sys-on-surface-variant);
+  @include m3-typography.body-medium;
+}
+
+.surface-workspace-dialog__summary {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-block-start: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.surface-workspace-dialog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-start: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.surface-workspace-dialog__panel h3,
+.surface-workspace-dialog__dialog-content h3 {
+  margin-block: 0 8px;
+  margin-inline: 0;
+  @include m3-typography.title-large;
+}
+
+.surface-workspace-dialog__dialog-content {
+  padding: 24px;
+}
+
+.surface-workspace-dialog__dialog-content h3 {
+  margin: 0;
+  @include m3-typography.headline-small;
+}
+
+.surface-workspace-dialog__dialog-content p {
+  margin-block-start: 16px;
+}
+
+.surface-workspace-dialog__notice {
+  padding: 18px;
+  margin-block-start: 24px;
+  color: var(--m3-sys-on-surface-variant);
+  @include m3-typography.body-medium;
+}
+
+.surface-workspace-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 24px;
+}
+
+.surface-inspector-sheet {
+  min-block-size: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--m3-sys-on-surface);
+  background: linear-gradient(180deg, var(--m3-sys-surface) 0%, var(--m3-sys-surface-container-low) 100%);
+}
+
+.surface-inspector-sheet__topbar,
+.surface-inspector-sheet__panel {
+  padding: 18px;
+}
+
+.surface-inspector-sheet__topbar {
+  min-block-size: 84px;
+}
+
+.surface-inspector-sheet__topbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  @media (max-width: 600px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.surface-inspector-sheet__topbar-content strong {
+  display: block;
+  margin-block-end: 6px;
+  @include m3-typography.title-small;
+}
+
+.surface-inspector-sheet__topbar-content p,
+.surface-inspector-sheet__panel p,
+.surface-inspector-sheet__sheet p {
+  margin: 0;
+  color: var(--m3-sys-on-surface-variant);
+  @include m3-typography.body-medium;
+}
+
+.surface-inspector-sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-start: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.surface-inspector-sheet__panel h3,
+.surface-inspector-sheet__sheet h3 {
+  margin-block: 0 8px;
+  margin-inline: 0;
+  @include m3-typography.title-large;
+}
+
+.surface-inspector-sheet__form {
+  display: grid;
+  gap: 12px;
+  inline-size: 100%;
+  padding-block: 0 24px;
+  padding-inline: 24px;
+}
+
+.surface-inspector-sheet__actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .surface-side-sheet-window__topbar {
+    min-block-size: 96px;
+  }
+
+  .surface-side-sheet-window__body {
+    block-size: calc(100vh - 96px - var(--m3-navigation-content-inset-block-end, 0px));
+  }
+
+  .surface-card-page__topbar-content p,
+  .surface-dialog-chain__topbar-content p,
+  .surface-side-sheet__topbar-content p,
+  .surface-side-sheet-window__topbar-content p {
+    display: none;
+  }
+
+  .surface-card-page__canvas,
+  .surface-side-sheet__layout,
+  .surface-side-sheet-window__layout {
+    overflow: auto;
+  }
+
+  .surface-card-page__grid,
+  .surface-side-sheet__content-grid,
+  .surface-side-sheet-window__content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .surface-side-sheet__layout {
+    flex-wrap: wrap;
+  }
+
+  .surface-side-sheet__content-grid,
+  .surface-side-sheet__docked-host {
+    flex: 0 0 100%;
+  }
+
+  .surface-side-sheet__docked-host {
+    min-block-size: 280px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--surface-border);
+  }
 }
