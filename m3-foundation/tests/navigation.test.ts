@@ -2,9 +2,6 @@ import { describe, expect, test } from 'vitest'
 
 import {
   isBarAppearance,
-  isExpandableAppearance,
-  isExpandedRail,
-  isHiddenRail,
   isModalExpansion,
   resolveNavigationAppearance,
 } from '../lib/navigation'
@@ -33,17 +30,12 @@ describe('resolveNavigationAppearance', () => {
     expect(resolveNavigationAppearance('medium', ['bar', 'bar-vertical', 'rail'])).toBe('bar')
   })
 
-  test('identifies bar, expandable, and modal forms', () => {
+  test('identifies bar and modal forms', () => {
     expect(isBarAppearance('bar-vertical')).toBe(true)
     expect(isBarAppearance('rail')).toBe(false)
-    expect(isExpandableAppearance('drawer')).toBe(true)
-    expect(isExpandableAppearance('bar')).toBe(false)
-    expect(isExpandedRail('rail', true)).toBe(true)
-    expect(isHiddenRail('rail', false, 'hidden')).toBe(true)
-    expect(isHiddenRail('rail', true, 'hidden')).toBe(false)
     expect(isModalExpansion('rail', true, 'auto', false)).toBe(true)
     expect(isModalExpansion('rail', true, 'auto', true)).toBe(false)
-    expect(isModalExpansion('drawer', true, 'standard', true)).toBe(true)
+    expect(isModalExpansion('rail', true, 'standard', true)).toBe(false)
     expect(isModalExpansion('bar-vertical', true, 'modal', false)).toBe(false)
   })
 

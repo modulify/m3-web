@@ -1,6 +1,6 @@
 import type { Appearance, AutoAppearance } from '../types/components/navigation'
 import type { Breakpoint } from '../types/breakpoint'
-import type { RailCollapse, RailExpandedMode } from '../types/components/navigation'
+import type { RailExpandedMode } from '../types/components/navigation'
 
 import { oneOf } from '@modulify/validator/assertions'
 
@@ -10,20 +10,12 @@ const isAutoAppearance = oneOf<AutoAppearance>([...defaultAutoAppearances]).chec
 
 export const isBarAppearance: (appearance: Appearance) => boolean = oneOf<Appearance>(['bar', 'bar-vertical']).check
 
-export const isExpandableAppearance: (appearance: Appearance) => boolean = oneOf<Appearance>(['rail', 'drawer']).check
-
-export const isExpandedRail = (appearance: Appearance, expanded: boolean): boolean => appearance === 'rail' && expanded
-
-export const isHiddenRail = (appearance: Appearance, expanded: boolean, collapse: RailCollapse): boolean =>
-  appearance === 'rail' && collapse === 'hidden' && !expanded
-
 export const isModalExpansion = (
   appearance: Appearance,
   expanded: boolean,
   mode: RailExpandedMode,
   wide: boolean
-): boolean => expanded && (appearance === 'drawer'
-  || (appearance === 'rail' && (mode === 'modal' || (mode === 'auto' && !wide))))
+): boolean => appearance === 'rail' && (mode === 'modal' || (mode === 'auto' && !wide)) && expanded
 
 export const resolveNavigationAppearance = (
   breakpoint: Breakpoint,

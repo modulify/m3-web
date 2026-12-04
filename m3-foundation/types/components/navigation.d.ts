@@ -1,4 +1,4 @@
-export type Appearance = 'auto' | 'bar' | 'bar-vertical' | 'drawer' | 'rail' | 'rail-expanded'
+export type Appearance = 'auto' | 'bar' | 'bar-vertical' | 'rail' | 'rail-expanded'
 
 export type AutoAppearance = 'bar' | 'bar-vertical' | 'rail' | 'rail-expanded'
 
