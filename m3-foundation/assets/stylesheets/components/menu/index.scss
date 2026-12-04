@@ -2,6 +2,11 @@
 @use '../../basics/typography' as m3-typography;
 @use '../../basics/motion' as m3-motion;
 
+:root {
+  --m3-menu-item-roundings: 12px;
+  --m3-menu-indent: 2px;
+}
+
 .m3-menu {
   --m3-menu-container-color: var(--m3-sys-surface-container-low);
   --m3-menu-label-color: var(--m3-sys-on-surface);
@@ -16,10 +21,11 @@
   min-inline-size: 112px;
   max-inline-size: 280px;
   max-block-size: calc(100dvh - 24px);
-  padding: 4px;
+  padding: var(--m3-menu-indent);
   align-items: flex-start;
   flex-direction: column;
-  border-radius: 16px;
+  gap: var(--m3-menu-indent);
+  border-radius: calc(var(--m3-menu-item-roundings) + var(--m3-menu-indent));
   background: var(--m3-menu-container-color);
   box-shadow: var(--m3-elevation-2);
   overflow-x: hidden;
@@ -86,11 +92,18 @@
   position: relative;
   transition: m3-motion.timing-expressive-fast-spatial(border-radius);
 
-  &:first-child { border-start-start-radius: 12px; border-start-end-radius: 12px; }
-  &:last-child { border-end-start-radius: 12px; border-end-end-radius: 12px; }
+  &:first-child {
+    border-start-start-radius: var(--m3-menu-item-roundings);
+    border-start-end-radius: var(--m3-menu-item-roundings);
+  }
+
+  &:last-child {
+    border-end-start-radius: var(--m3-menu-item-roundings);
+    border-end-end-radius: var(--m3-menu-item-roundings);
+  }
 
   &_selected,
-  &_active { border-radius: 12px; }
+  &_active { border-radius: var(--m3-menu-item-roundings); }
 
   &__content {
     display: flex;
