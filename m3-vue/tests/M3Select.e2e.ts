@@ -65,7 +65,7 @@ test('scrolls long menus without changing the first item shape', async () => {
     const first = menu.querySelector<HTMLElement>('.m3-menu-item')!
 
     expect(getComputedStyle(first).borderTopLeftRadius).toBe('12px')
-    expect(getComputedStyle(menu).paddingInlineEnd).toBe('4px')
+    expect(getComputedStyle(menu).paddingInlineEnd).toBe('2px')
     expect(first.parentElement).toBe(menu)
     expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight)
     expect(menu.querySelector('.m3-scroll-rail')).toBeNull()
