@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
+import { expect, userEvent, within } from 'storybook/test'
+
 import React, { useState } from 'react'
 
 import { M3Button } from '@/components/button'
@@ -8,6 +10,7 @@ import { M3Icon } from '@/components/icon'
 
 import * as values from '@/components/button/values'
 
+import IconButtonExample from '../examples/button/IconButtonExample'
 import { localize } from '../i18n'
 
 const messages = {
@@ -75,10 +78,12 @@ export const WithLeadingIcon: Story = {
 export const IconOnly: Story = {
   args: { width: 'medium' },
   render: (args, { globals }) => (
-    <M3Button aria-label={localize(globals.locale, messages).share} {...args}>
-      <M3Icon name="share" />
-    </M3Button>
+    <IconButtonExample icon="share" label={localize(globals.locale, messages).share} {...args} />
   ),
+  play: async ({ canvasElement }) => {
+    await userEvent.hover(within(canvasElement).getByRole('button'))
+    await expect(await within(document.body).findByRole('tooltip')).toHaveClass('m3-popper_shown')
+  },
 }
 
 export const Square: Story = { args: { rounding: 'square' } }
@@ -172,18 +177,14 @@ export const DisabledStates: Story = {
 export const IconStandard: Story = {
   args: { width: 'medium', appearance: 'standard' },
   render: (args, { globals }) => (
-    <M3Button aria-label={localize(globals.locale, messages).favorite} {...args}>
-      <M3Icon name="favorite" />
-    </M3Button>
+    <IconButtonExample icon="favorite" label={localize(globals.locale, messages).favorite} {...args} />
   ),
 }
 
 export const IconSquare: Story = {
   args: { width: 'medium', rounding: 'square' },
   render: (args, { globals }) => (
-    <M3Button aria-label={localize(globals.locale, messages).favorite} {...args}>
-      <M3Icon name="favorite" />
-    </M3Button>
+    <IconButtonExample icon="favorite" label={localize(globals.locale, messages).favorite} {...args} />
   ),
 }
 
@@ -191,9 +192,14 @@ export const IconSizeMatrix: Story = {
   render: (_args, { globals }) => (
     <div className="flex-row flex-wrap gap-4">
       {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
-        <M3Button key={size} size={size} appearance="tonal" aria-label={localize(globals.locale, messages).favorite} width="medium">
-          <M3Icon name="favorite" />
-        </M3Button>
+        <IconButtonExample
+          key={size}
+          size={size}
+          appearance="tonal"
+          width="medium"
+          icon="favorite"
+          label={localize(globals.locale, messages).favorite}
+        />
       ))}
     </div>
   ),
@@ -203,9 +209,13 @@ export const IconWidthMatrix: Story = {
   render: (_args, { globals }) => (
     <div className="flex-row gap-4">
       {(['narrow', 'medium', 'wide'] as const).map(width => (
-        <M3Button key={width} width={width} appearance="tonal" aria-label={localize(globals.locale, messages).favorite}>
-          <M3Icon name="favorite" />
-        </M3Button>
+        <IconButtonExample
+          key={width}
+          width={width}
+          appearance="tonal"
+          icon="favorite"
+          label={localize(globals.locale, messages).favorite}
+        />
       ))}
     </div>
   ),
@@ -229,16 +239,15 @@ export const IconToggleable: Story = {
         ...args,
         toggleable: true,
         selected,
-        'aria-label': localize(globals.locale, messages).favorite,
       }
 
       return (
-        <M3Button
+        <IconButtonExample
+          icon="favorite"
+          label={localize(globals.locale, messages).favorite}
           {...buttonProps}
           onClick={() => setSelected(current => !current)}
-        >
-          <M3Icon name="favorite" />
-        </M3Button>
+        />
       )
     }
 
@@ -266,22 +275,25 @@ export const IconAppearanceMatrix: Story = {
       <div style={stack}>
         <div style={row}>
           {appearances.map(appearance => (
-            <M3Button key={appearance} appearance={appearance} aria-label={text.favorite} width="medium">
-              <M3Icon name="favorite" />
-            </M3Button>
+            <IconButtonExample
+              key={appearance}
+              appearance={appearance}
+              width="medium"
+              icon="favorite"
+              label={text.favorite}
+            />
           ))}
         </div>
 
         <div style={row}>
           {appearances.map(appearance => (
-            <M3Button key={appearance}
+            <IconButtonExample key={appearance}
               appearance={appearance}
-              aria-label={text.favoriteDisabled}
               disabled={true}
               width="medium"
-            >
-              <M3Icon name="favorite" />
-            </M3Button>
+              icon="favorite"
+              label={text.favoriteDisabled}
+            />
           ))}
         </div>
       </div>
