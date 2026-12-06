@@ -161,16 +161,12 @@
   }
 
   &_medium,
-  &_medium-flexible,
-  &_large,
-  &_large-flexible {
+  &_large {
     grid-template-rows: 56px minmax(0, 1fr);
   }
 
   &_medium &__title,
-  &_medium-flexible &__title,
-  &_large &__title,
-  &_large-flexible &__title {
+  &_large &__title {
     grid-column: 1 / -1;
     grid-row: 2;
     align-self: end;
@@ -178,71 +174,55 @@
     padding-block-end: 12px;
   }
 
-  &_medium,
-  &_medium-flexible {
+  &_medium {
     block-size: 112px;
   }
 
   &_medium &__headline {
-    @include m3-typography.headline-small;
+    @include m3-typography.headline-medium;
   }
 
+  &_medium,
   &_large {
-    block-size: 152px;
-  }
-
-  &_large &__headline {
-    @include m3-typography.headline-medium;
-  }
-
-  &_medium-flexible &__headline {
-    @include m3-typography.headline-medium;
-  }
-
-  &_medium-flexible,
-  &_large-flexible {
     block-size: var(--m3-app-bar-measured-height, auto);
     grid-template-rows: 56px minmax(min-content, 1fr);
   }
 
-  &_medium-flexible &__title,
-  &_large-flexible &__title {
+  &_medium &__title,
+  &_large &__title {
     overflow: visible;
   }
 
-  &_medium-flexible &__subtitle {
+  &_medium &__subtitle {
     @include m3-typography.label-large;
   }
 
-  &_medium-flexible#{&}_has-subtitle {
+  &_medium#{&}_has-subtitle {
     min-block-size: 136px;
   }
 
-  &_large-flexible {
+  &_large {
     min-block-size: 120px;
   }
 
-  &_large-flexible &__headline {
+  &_large &__headline {
     @include m3-typography.display-small;
   }
 
-  &_large-flexible &__subtitle {
+  &_large &__subtitle {
     @include m3-typography.title-medium;
   }
 
-  &_large-flexible#{&}_has-subtitle {
+  &_large#{&}_has-subtitle {
     min-block-size: 152px;
   }
 
-  &_medium-flexible {
+  &_medium {
     min-block-size: 112px;
   }
 
-  &_medium &__title { padding-block-end: 24px; }
-  &_large  &__title { padding-block-end: 28px; }
-
-  &_medium-flexible &__headline,
-  &_large-flexible &__headline {
+  &_medium &__headline,
+  &_large &__headline {
     text-wrap: balance;
   }
 
