@@ -25,11 +25,14 @@ import {
 import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
 import { M3Menu, M3MenuItem } from '@/components/menu'
+import { M3PlainTooltip } from '@/components/plain-tooltip'
 
 import defineComponent from '@/utils/component'
 import { defineSlot, distinct } from '@/utils/content'
 import { toClassName } from '@/utils/styling'
 import { useElementReference, useResizeObserver } from '@/hooks'
+
+import M3ToolbarAction from './M3ToolbarAction'
 
 export interface M3ToolbarProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<M3ToolbarExposed>;
@@ -172,15 +175,7 @@ export default defineComponent(function M3Toolbar({
     <div className="m3-toolbar__container" inert={collapsed}>
       <div ref={actionGroup} className="m3-toolbar__actions">
         {shown.map(action => <span key={action.id} className="m3-toolbar__action">
-          <M3Button aria-label={action.label}
-            aria-pressed={action.selected}
-            appearance={action.selected ? 'tonal' : 'standard'}
-            disabled={action.disabled}
-            width="medium"
-            onClick={action.onClick}
-          >
-            <M3Icon name={action.icon} />
-          </M3Button>
+          <M3ToolbarAction action={action} />
         </span>)}
         {content && <div ref={custom} className="m3-toolbar__custom">{content}</div>}
         {excess.length > 0 && <span className="m3-toolbar__action">
@@ -195,6 +190,7 @@ export default defineComponent(function M3Toolbar({
           >
             <M3Icon name="more_vert" />
           </M3Button>
+          <M3PlainTooltip target={overflowTarget}>{overflowLabel}</M3PlainTooltip>
         </span>}
       </div>
     </div>
