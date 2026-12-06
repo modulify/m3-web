@@ -18,6 +18,25 @@ const waitFor = async (assertion: () => void) => {
   assertion()
 }
 
+test('shows an action label in a tooltip on hover', async () => {
+  await page.viewport(900, 700)
+  const mountPoint = document.createElement('div')
+  document.body.append(mountPoint)
+  const app = createApp(M3Toolbar, { label: 'Editing', actions: actions.slice(0, 1) })
+  app.mount(mountPoint)
+
+  try {
+    await nextTick()
+    await page.getByRole('button', { name: 'Bold' }).hover()
+    await waitFor(() => {
+      expect(document.querySelector('.m3-plain-tooltip.m3-popper_shown')?.textContent).toBe('Bold')
+    })
+  } finally {
+    app.unmount()
+    mountPoint.remove()
+  }
+})
+
 test('keeps floating actions within the viewport and restores overflowed actions after resize', async () => {
   await page.viewport(320, 700)
   const mountPoint = document.createElement('div')
