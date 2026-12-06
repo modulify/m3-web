@@ -6,11 +6,11 @@ import type {
 import { useState } from 'react'
 
 import { M3AppBar } from '@/components/app-bar'
-import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
 import { M3Navigation, M3NavigationTab } from '@/components/navigation'
 import { M3Search } from '@/components/search'
 
+import IconButtonExample from '../button/IconButtonExample'
 import { localize } from '../../i18n'
 
 const messages = {
@@ -55,7 +55,13 @@ export default function AppBarExample({ appearance, scroll, centered = false, su
         subtitle={subtitle ? text.subtitle : undefined}
       >
         <M3AppBar.Leading>
-          <M3Button appearance="standard" aria-label={text.menu} width="medium" onClick={() => setNavigationOpen(true)}><M3Icon name="menu" /></M3Button>
+          <IconButtonExample
+            appearance="standard"
+            width="medium"
+            icon="menu"
+            label={text.menu}
+            onClick={() => setNavigationOpen(true)}
+          />
         </M3AppBar.Leading>
         {appearance === 'search' && <M3AppBar.Search>
           <M3Search
@@ -76,8 +82,8 @@ export default function AppBarExample({ appearance, scroll, centered = false, su
           </M3Search>
         </M3AppBar.Search>}
         <M3AppBar.Trailing>
-          <M3Button appearance="standard" aria-label={text.favorite} width="medium"><M3Icon name="favorite" /></M3Button>
-          <M3Button appearance="standard" aria-label={text.notifications} width="medium"><M3Icon name="notifications" /></M3Button>
+          <IconButtonExample appearance="standard" width="medium" icon="favorite" label={text.favorite} />
+          <IconButtonExample appearance="standard" width="medium" icon="notifications" label={text.notifications} />
         </M3AppBar.Trailing>
       </M3AppBar>
 
