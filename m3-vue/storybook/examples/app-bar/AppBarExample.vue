@@ -9,9 +9,13 @@
             :subtitle="subtitle ? text.subtitle : undefined"
         >
             <template #leading>
-                <M3Button :aria-label="text.menu" appearance="standard" width="medium" @click="navigationOpen = true">
-                    <M3Icon name="menu" />
-                </M3Button>
+                <IconButtonStory
+                    :label="text.menu"
+                    appearance="standard"
+                    width="medium"
+                    icon="menu"
+                    @click="navigationOpen = true"
+                />
             </template>
 
             <template v-if="appearance === 'search'" #search>
@@ -34,12 +38,8 @@
             </template>
 
             <template #trailing>
-                <M3Button :aria-label="text.favorite" appearance="standard" width="medium">
-                    <M3Icon name="favorite" />
-                </M3Button>
-                <M3Button :aria-label="text.notifications" appearance="standard" width="medium">
-                    <M3Icon name="notifications" />
-                </M3Button>
+                <IconButtonStory :label="text.favorite" appearance="standard" width="medium" icon="favorite" />
+                <IconButtonStory :label="text.notifications" appearance="standard" width="medium" icon="notifications" />
             </template>
         </M3AppBar>
 
@@ -81,11 +81,11 @@ import type { PropType } from 'vue'
 import { computed, ref } from 'vue'
 
 import { M3AppBar } from '@/components/app-bar'
-import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
 import { M3Navigation, M3NavigationTab } from '@/components/navigation'
 import { M3Search } from '@/components/search'
 
+import IconButtonStory from '../button/IconButtonStory.vue'
 import { localize } from '../../i18n'
 
 const messages = {

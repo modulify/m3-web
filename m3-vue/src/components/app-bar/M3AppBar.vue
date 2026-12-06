@@ -24,7 +24,7 @@
             </slot>
         </div>
         <div v-else ref="title" class="m3-app-bar__title">
-            <div v-if="(appearance === 'medium-flexible' || appearance === 'large-flexible') && !isCollapsed && 'image' in $slots" class="m3-app-bar__image">
+            <div v-if="hasExpandedLayout && !isCollapsed && 'image' in $slots" class="m3-app-bar__image">
                 <slot name="image" />
             </div>
 
@@ -59,8 +59,8 @@ import type { PropType } from 'vue'
 
 import { computed } from 'vue'
 import {
+  getAppBarExpandedHeight,
   getAppBarScrollState,
-  getFlexibleAppBarHeight,
 } from '@modulify/m3-foundation/lib/appBar'
 import { nextTick } from 'vue'
 import {
@@ -122,18 +122,14 @@ const root = ref<HTMLElement | null>(null)
 const title = ref<HTMLElement | null>(null)
 const scrollState = ref<AppBarScrollState>({ under: false, hidden: false, collapsed: false })
 const hasSubtitle = computed(() =>
-  props.appearance !== 'search' && props.appearance !== 'medium' && props.appearance !== 'large'
-  && (props.subtitle != null || 'subtitle' in slots)
+  props.appearance !== 'search' && (props.subtitle != null || 'subtitle' in slots)
 )
-const isCollapsed = computed(() =>
-  (props.appearance === 'medium-flexible' || props.appearance === 'large-flexible')
-  && scrollState.value.collapsed
-)
+const hasExpandedLayout = computed(() => props.appearance === 'medium' || props.appearance === 'large')
+const isCollapsed = computed(() => hasExpandedLayout.value && scrollState.value.collapsed)
 
 const syncExpandedHeight = () => {
-  if (isCollapsed.value || !root.value || !title.value) return
-  if (props.appearance !== 'medium-flexible' && props.appearance !== 'large-flexible') return
-  const height = getFlexibleAppBarHeight(props.appearance, hasSubtitle.value, title.value.scrollHeight)
+  if (!hasExpandedLayout.value || isCollapsed.value || !root.value || !title.value) return
+  const height = getAppBarExpandedHeight(props.appearance, hasSubtitle.value, title.value.scrollHeight)
   root.value.style.setProperty('--m3-app-bar-measured-height', `${height}px`)
 }
 
