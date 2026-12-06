@@ -11,6 +11,22 @@ const actions = ['Bold', 'Italic', 'Underline', 'Link', 'Image', 'Align'].map((l
 }))
 const overflowActions = actions.map((action, index) => index === 4 ? { ...action, label: 'Вставить изображение' } : action)
 
+test('shows an action label in a tooltip on hover', async () => {
+  await page.viewport(900, 700)
+  const view = render(<M3Toolbar label="Editing" actions={actions.slice(0, 1)} />)
+
+  try {
+    const button = screen.getByRole('button', { name: 'Bold' })
+    await waitFor(() => expect(button.getAttribute('aria-describedby')).not.toBeNull())
+    await act(async () => { await page.getByRole('button', { name: 'Bold' }).hover() })
+    await waitFor(() => {
+      expect(document.querySelector('.m3-plain-tooltip.m3-popper_shown')?.textContent).toBe('Bold')
+    })
+  } finally {
+    view.unmount()
+  }
+})
+
 test('keeps floating actions within the viewport and restores overflowed actions after resize', async () => {
   await page.viewport(320, 700)
   const view = render(<M3Toolbar label="Editing" variant="floating" actions={overflowActions} overflowLabel="More tools" />)

@@ -45,9 +45,20 @@ export default function ToolbarExample({ variant, orientation, color, scroll, si
   const text = localize(locale, messages)
   const [scroller, setScroller] = useState<HTMLElement | null>(null)
   const [last, setLast] = useState('—')
+  const [selected, setSelected] = useState(['format_bold'])
   const actions = text.actions.map((label, index) => ({
-    id: icons[index], label, icon: icons[index], selected: index === 0,
-    onClick: () => setLast(label),
+    id: icons[index],
+    label,
+    icon: icons[index],
+    selected: index < 3 ? selected.includes(icons[index]) : undefined,
+    onClick: () => {
+      if (index < 3) {
+        setSelected(current => current.includes(icons[index])
+          ? current.filter(value => value !== icons[index])
+          : [...current, icons[index]])
+      }
+      setLast(label)
+    },
   }))
 
   return <main
