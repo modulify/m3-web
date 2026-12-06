@@ -25,10 +25,12 @@
                     class="m3-toolbar__action"
                 >
                     <M3Button
+                        v-m3-plain-tooltip="action.label"
                         :aria-label="action.label"
-                        :aria-pressed="action.selected"
                         :appearance="action.selected ? 'tonal' : 'standard'"
                         :disabled="action.disabled"
+                        :selected="action.selected"
+                        :toggleable="action.selected !== undefined"
                         width="medium"
                         @click="action.onClick"
                     >
@@ -43,6 +45,7 @@
                 <span v-if="excess.length" class="m3-toolbar__action">
                     <M3Button
                         ref="overflowButton"
+                        v-m3-plain-tooltip="overflowLabel"
                         :aria-label="overflowLabel"
                         :aria-expanded="menuOpen"
                         appearance="standard"
@@ -109,6 +112,7 @@ import {
 import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
 import { M3Menu, M3MenuItem } from '@/components/menu'
+import { vM3PlainTooltip } from '@/components/plain-tooltip'
 
 import { useResizeObserver } from '@/composables/observer'
 

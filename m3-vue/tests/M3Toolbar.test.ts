@@ -28,6 +28,45 @@ describe('m3-vue/toolbar', () => {
     expect(view.container.querySelector('.m3-toolbar__fab')).not.toBeNull()
   })
 
+  test('uses button toggle state and icon fill for selectable actions', async () => {
+    const selectable = [
+      { ...actions[0], selected: true },
+      { ...actions[1], selected: false },
+      actions[2],
+    ]
+    const view = render(M3Toolbar, { props: { label: 'Editing', actions: selectable } })
+    const bold = screen.getByRole('button', { name: 'Bold' })
+    const italic = screen.getByRole('button', { name: 'Italic' })
+    const underline = screen.getByRole('button', { name: 'Underline' })
+
+    expect(bold.classList.contains('m3-button_toggleable')).toBe(true)
+    expect(bold.classList.contains('m3-button_selected')).toBe(true)
+    expect(bold.querySelector('.m3-icon_filled')).not.toBeNull()
+    expect(italic.classList.contains('m3-button_toggleable')).toBe(true)
+    expect(italic.querySelector('.m3-icon_outlined')).not.toBeNull()
+    expect(underline.classList.contains('m3-button_toggleable')).toBe(false)
+    expect(underline.querySelector('.m3-icon_filled')).not.toBeNull()
+
+    await view.rerender({ label: 'Editing', actions: [{ ...selectable[0], selected: false }, { ...selectable[1], selected: true }] })
+    expect(bold.querySelector('.m3-icon_outlined')).not.toBeNull()
+    expect(italic.querySelector('.m3-icon_filled')).not.toBeNull()
+  })
+
+  test('links an action to its plain tooltip', async () => {
+    const view = render(M3Toolbar, { props: { label: 'Editing', actions: actions.slice(0, 1) } })
+    const action = screen.getByRole('button', { name: 'Bold' })
+
+    await nextTick()
+    action.focus()
+    await waitFor(() => {
+      const tooltip = document.querySelector<HTMLElement>('.m3-plain-tooltip')
+      expect(tooltip?.textContent).toBe('Bold')
+      expect(action.getAttribute('aria-describedby')).toBe(tooltip?.id)
+    })
+
+    view.unmount()
+  })
+
   test('moves focus along the toolbar without stealing input arrows', async () => {
     render(M3Toolbar, { props: { label: 'Editing', actions: actions.slice(0, 2) }, slots: { default: () => h('input', { 'aria-label': 'Find' }) } })
     const bold = screen.getByRole('button', { name: 'Bold' })

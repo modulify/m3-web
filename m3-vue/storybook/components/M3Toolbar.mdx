@@ -24,6 +24,8 @@ Use `color="standard"` to keep attention on content and `vibrant` to emphasize c
 
 Pass icon actions through `actions` for automatic overflow. Each action needs a stable `id`, a localized `label`, an icon name, and `onClick`; optional `disabled` and `selected` states follow it into the menu. The toolbar measures its containing element and keeps the last actions in the overflow menu when space runs out. Translate `overflowLabel` as well. Actions must remain understandable when shown as text in the menu.
 
+Set `selected` to `true` or `false` for a persistent toggle action. The toolbar applies the button's toggle shape and outline or filled icon, and shows `label` in a plain tooltip on hover or keyboard focus. Omit `selected` for a one-time action.
+
 Use the default slot for buttons, text fields, images, or other custom content. The toolbar lays them out, but only entries in `actions` participate in automatic overflow. Keep custom content small enough for the available space; manage its responsive presentation yourself. Avoid a vertical toolbar with wide controls and avoid too many unrelated control types. [Material flexibility and resizing](https://m3.material.io/components/toolbars/guidelines).
 
 ### Scrolling and accessibility
@@ -99,6 +101,8 @@ Toolbar объединяет действия текущей страницы и
 ### Действия и overflow
 
 Передайте иконочные действия в `actions` для автоматического переноса в overflow. Каждому нужен стабильный `id`, локализованное `label`, имя иконки и `onClick`; `disabled` и `selected` сохраняются в меню. Toolbar измеряет родительский контейнер и переносит последние действия, когда места не хватает. Переведите и `overflowLabel`. Название действия должно быть понятным без иконки.
+
+Для постоянного переключаемого состояния задайте `selected` как `true` или `false`. Панель применит форму переключателя и контурную или залитую иконку, а при наведении и фокусе покажет `label` в обычной подсказке. Для однократного действия опустите `selected`.
 
 Слот по умолчанию подходит для кнопок, текстовых полей, изображений и другого произвольного содержимого. Toolbar располагает их, но автоматически переносит в меню **только** элементы `actions`. Для пользовательского содержимого подберите собственную адаптивную компоновку. Избегайте широких элементов в вертикальной панели и множества несвязанных видов контролов. [Гибкость и адаптивность в спеке](https://m3.material.io/components/toolbars/guidelines).
 

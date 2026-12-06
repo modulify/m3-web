@@ -96,10 +96,21 @@ const props = defineProps({
 
 const scroller = ref<HTMLElement | null>(null)
 const last = ref('—')
+const selected = ref(['format_bold'])
 const text = computed(() => localize(props.locale, messages))
 const cards = computed(() => [...text.value.cards, ...text.value.cards])
 const actions = computed(() => text.value.actions.map((label, index) => ({
-  id: icons[index], label, icon: icons[index], selected: index === 0,
-  onClick: () => last.value = label,
+  id: icons[index],
+  label,
+  icon: icons[index],
+  selected: index < 3 ? selected.value.includes(icons[index]) : undefined,
+  onClick: () => {
+    if (index < 3) {
+      selected.value = selected.value.includes(icons[index])
+        ? selected.value.filter(value => value !== icons[index])
+        : [...selected.value, icons[index]]
+    }
+    last.value = label
+  },
 })))
 </script>
