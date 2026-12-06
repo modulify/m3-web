@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { M3AppBar } from '@/components/app-bar'
 import { M3Search } from '@/components/search'
 
-const appearances = ['search', 'small', 'medium', 'medium-flexible', 'large', 'large-flexible'] as const
+const appearances = ['search', 'small', 'medium', 'large'] as const
 
 describe('m3-react/app-bar', () => {
   test.each(appearances)('renders %s with one appropriate title', appearance => {
@@ -21,13 +21,13 @@ describe('m3-react/app-bar', () => {
     expect(screen.getByRole('button', { name: 'Favorite' })).not.toBeNull()
     expect(screen.queryByRole('heading', { name: 'Library' }) !== null).toBe(appearance !== 'search')
     expect(view.container.querySelector('.m3-app-bar__subtitle') !== null).toBe(
-      appearance === 'small' || appearance.includes('flexible')
+      appearance !== 'search'
     )
   })
 
-  test('tracks a supplied scroll root and re-expands flexible content at the top', () => {
+  test('tracks a supplied scroll root and re-expands medium content at the top', () => {
     const scroller = document.createElement('div')
-    const view = render(<M3AppBar appearance="medium-flexible" headline="Library" scroll="collapse" scrollTarget={scroller} />)
+    const view = render(<M3AppBar appearance="medium" headline="Library" scroll="collapse" scrollTarget={scroller} />)
     const bar = view.container.querySelector('.m3-app-bar')!
 
     scroller.scrollTop = 40
@@ -41,9 +41,9 @@ describe('m3-react/app-bar', () => {
     expect(bar.classList.contains('m3-app-bar_under')).toBe(false)
   })
 
-  test('shows a flexible image until the bar collapses', () => {
+  test('shows an image in the large bar until the bar collapses', () => {
     const scroller = document.createElement('div')
-    const view = render(<M3AppBar appearance="large-flexible" headline="Library" scroll="collapse" scrollTarget={scroller}>
+    const view = render(<M3AppBar appearance="large" headline="Library" scroll="collapse" scrollTarget={scroller}>
       <M3AppBar.Image><img src="/library.svg" alt="" /></M3AppBar.Image>
     </M3AppBar>)
 

@@ -9,8 +9,8 @@ import type { ElementReference } from '@modulify/m3-foundation/types/dom'
 import type { HTMLAttributes, ReactNode, Ref } from 'react'
 
 import {
+  getAppBarExpandedHeight,
   getAppBarScrollState,
-  getFlexibleAppBarHeight,
 } from '@modulify/m3-foundation/lib/appBar'
 import {
   useEffect,
@@ -98,17 +98,16 @@ export default defineComponent(function M3AppBar({
     return () => controller.abort('App bar scroll listener disposed')
   }, [scroll, scrollTarget])
 
-  const isFlexible = appearance === 'medium-flexible' || appearance === 'large-flexible'
-  const isCollapsed = isFlexible && scrollState.collapsed
+  const hasExpandedLayout = appearance === 'medium' || appearance === 'large'
+  const isCollapsed = hasExpandedLayout && scrollState.collapsed
   const heading = slots.headline ?? headline ?? content
   const supporting = slots.subtitle ?? subtitle
-  const hasSubtitle = appearance !== 'search' && appearance !== 'medium' && appearance !== 'large'
-    && supporting !== undefined && supporting !== null
+  const hasSubtitle = appearance !== 'search' && supporting !== undefined && supporting !== null
   const HeadingTag = `h${headingLevel}` as const
 
   const syncExpandedHeight = () => {
-    if (!isFlexible || isCollapsed || !root.current || !title.current) return
-    const height = getFlexibleAppBarHeight(appearance, hasSubtitle, title.current.scrollHeight)
+    if (!hasExpandedLayout || isCollapsed || !root.current || !title.current) return
+    const height = getAppBarExpandedHeight(appearance, hasSubtitle, title.current.scrollHeight)
     root.current.style.setProperty('--m3-app-bar-measured-height', `${height}px`)
   }
 
@@ -134,7 +133,7 @@ export default defineComponent(function M3AppBar({
       {appearance === 'search'
         ? <div className="m3-app-bar__search">{slots.search ?? content}</div>
         : <div ref={title} className="m3-app-bar__title">
-          {isFlexible && !isCollapsed && slots.image && <div className="m3-app-bar__image">{slots.image}</div>}
+          {hasExpandedLayout && !isCollapsed && slots.image && <div className="m3-app-bar__image">{slots.image}</div>}
           {heading != null && <HeadingTag className="m3-app-bar__headline">{heading}</HeadingTag>}
           {hasSubtitle && <div className="m3-app-bar__subtitle">{supporting}</div>}
         </div>}

@@ -5,12 +5,12 @@ import { render, waitFor } from '@testing-library/react'
 import { M3AppBar } from '@/components/app-bar'
 import { M3Button } from '@/components/button'
 
-test('renders the six documented heights and grows flexible content without truncation', async () => {
+test('renders the four Expressive heights and grows medium and large content without truncation', async () => {
   await page.viewport(900, 800)
 
   const cases = [
-    ['search', 64], ['small', 64], ['medium', 112],
-    ['medium-flexible', 112], ['large', 152], ['large-flexible', 120],
+    ['search', 64], ['small', 64],
+    ['medium', 112], ['large', 120],
   ] as const
 
   for (const [appearance, height] of cases) {
@@ -19,7 +19,7 @@ test('renders the six documented heights and grows flexible content without trun
     view.unmount()
   }
 
-  const view = render(<M3AppBar appearance="large-flexible" headline="A long title that needs two lines across a compact window" subtitle="Additional context" />)
+  const view = render(<M3AppBar appearance="large" headline="A long title that needs two lines across a compact window" subtitle="Additional context" />)
   try {
     await page.viewport(360, 800)
     const bar = view.container.querySelector('.m3-app-bar')!
@@ -56,13 +56,13 @@ test.each(['ltr', 'rtl'] as const)('centers a small title while keeping actions 
   }
 })
 
-test('collapses a flexible bar against its own scroll container and expands at the top', async () => {
+test('collapses a medium bar against its own scroll container and expands at the top', async () => {
   await page.viewport(900, 800)
   const scroller = document.createElement('main')
   Object.assign(scroller.style, { height: '300px', overflowY: 'auto' })
   document.body.append(scroller)
   const view = render(<>
-    <M3AppBar appearance="medium-flexible" headline="Library" subtitle="Recent items" scroll="collapse" scrollTarget={scroller} />
+    <M3AppBar appearance="medium" headline="Library" subtitle="Recent items" scroll="collapse" scrollTarget={scroller} />
     <div style={{ height: 1000 }} />
   </>, { container: scroller })
 
