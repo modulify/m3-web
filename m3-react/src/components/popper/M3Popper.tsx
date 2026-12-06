@@ -205,6 +205,7 @@ export default defineComponent(function M3Popper({
     detach: new Scheduler(),
   }), [])
   const showRequest = useRef(0)
+  const pendingShow = useRef<number | null>(null)
   const showFrame = useAnimationFrame()
   const showingFrame = useAnimationFrame()
   const globalClickFrame = useAnimationFrame()
@@ -224,6 +225,7 @@ export default defineComponent(function M3Popper({
     scheduler.showing.abort()
 
     if (!state.shown) {
+      pendingShow.current = request
       showFrame.request(async () => {
         while (request === showRequest.current && !state.hiding && !state.disposed) {
           const reference = targetRef.current
@@ -236,6 +238,7 @@ export default defineComponent(function M3Popper({
           if (targetRef.current !== reference || positionerRef.current !== positioner) continue
 
           adjust.on()
+          pendingShow.current = null
           state.shown = true
           handlers.onToggle(true)
           return
@@ -243,6 +246,14 @@ export default defineComponent(function M3Popper({
       })
     }
   }, [])
+
+  const setPositioner = useCallback((element: HTMLDivElement | null) => {
+    positionerRef.current = element
+
+    if (element && pendingShow.current !== null && !state.hiding) {
+      doShow(pendingShow.current)
+    }
+  }, [doShow])
 
   const doHide = useCallback(async () => {
     scheduler.showing.abort()
@@ -274,18 +285,20 @@ export default defineComponent(function M3Popper({
     const host = portalHost!
     mountPopoverHost(host, targetRef.current, containerRef.current)
     raisePopover(host)
+    state.showing = true
     state.attached = true
 
+    pendingShow.current = null
     const request = ++showRequest.current
     scheduler.showing.schedule(() => doShow(request), immediately ? 0 : state.showDelay)
 
     handlers.onShow()
-    state.showing = true
     showingFrame.request(showingTimeout.schedule)
   }, [])
 
   const hide = useCallback((immediately = false, reason: HideReason = 'generic'): void => {
     showRequest.current++
+    pendingShow.current = null
     state.hiding = true
 
     scheduler.showing.schedule(doHide, immediately ? 0 : state.hideDelay)
@@ -475,7 +488,7 @@ export default defineComponent(function M3Popper({
 
   return state.attached && portalHost ? createPortal(
     <div
-      ref={positionerRef}
+      ref={setPositioner}
       className="m3-popper-positioner"
     >
       <div
