@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
 
+import { expect } from 'storybook/test'
 import { ref } from 'vue'
+import { userEvent, within } from 'storybook/test'
 
 import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
 
 import * as values from '@/components/button/values'
 
+import IconButtonStory from '../examples/button/IconButtonStory.vue'
 import { localize } from '../i18n'
 
 const messages = {
@@ -102,16 +105,19 @@ export const WithLeadingIcon: Story = {
 export const IconOnly: Story = {
   args: { width: 'medium' },
   render: (args: unknown, { globals }) => ({
-    components: { M3Button, M3Icon },
+    components: { IconButtonStory },
     setup () {
       return { args, label: localize(globals.locale, messages).share }
     },
     template: `
-        <M3Button v-bind="args" :aria-label="label">
-            <M3Icon name="share" />
-        </M3Button>
+        <IconButtonStory v-bind="args" :label="label" icon="share" />
     `,
   }),
+  play: async ({ canvasElement, globals }) => {
+    const label = localize(globals.locale, messages).share
+    await userEvent.hover(within(canvasElement).getByRole('button', { name: label }))
+    await expect(await within(document.body).findByRole('tooltip')).toHaveClass('m3-popper_shown')
+  },
 }
 
 // noinspection JSUnusedGlobalSymbols Loaded by storybook
@@ -215,14 +221,12 @@ export const DisabledStates: Story = {
 export const IconStandard: Story = {
   args: { width: 'medium', appearance: 'standard' },
   render: (args: unknown, { globals }) => ({
-    components: { M3Button, M3Icon },
+    components: { IconButtonStory },
     setup () {
       return { args, label: localize(globals.locale, messages).favorite }
     },
     template: `
-        <M3Button v-bind="args" :aria-label="label">
-            <M3Icon name="favorite" />
-        </M3Button>
+        <IconButtonStory v-bind="args" :label="label" icon="favorite" />
     `,
   }),
 }
@@ -231,14 +235,12 @@ export const IconStandard: Story = {
 export const IconSquare: Story = {
   args: { width: 'medium', rounding: 'square' },
   render: (args: unknown, { globals }) => ({
-    components: { M3Button, M3Icon },
+    components: { IconButtonStory },
     setup () {
       return { args, label: localize(globals.locale, messages).favorite }
     },
     template: `
-        <M3Button v-bind="args" :aria-label="label">
-            <M3Icon name="favorite" />
-        </M3Button>
+        <IconButtonStory v-bind="args" :label="label" icon="favorite" />
     `,
   }),
 }
@@ -246,7 +248,7 @@ export const IconSquare: Story = {
 // noinspection JSUnusedGlobalSymbols Loaded by storybook
 export const IconSizeMatrix: Story = {
   render: (_args, { globals }) => ({
-    components: { M3Icon, M3Button },
+    components: { IconButtonStory },
     setup () {
       return {
         sizes: ['xs', 'sm', 'md', 'lg', 'xl'],
@@ -255,16 +257,15 @@ export const IconSizeMatrix: Story = {
     },
     template: `
         <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-            <M3Button
+            <IconButtonStory
                 v-for="size in sizes"
                 :key="size"
                 :size="size"
-                :aria-label="label"
+                :label="label"
+                icon="favorite"
                 appearance="tonal"
                 width="medium"
-            >
-                <M3Icon name="favorite" />
-            </M3Button>
+            />
         </div>
     `,
   }),
@@ -273,7 +274,7 @@ export const IconSizeMatrix: Story = {
 // noinspection JSUnusedGlobalSymbols Loaded by storybook
 export const IconWidthMatrix: Story = {
   render: (_args, { globals }) => ({
-    components: { M3Icon, M3Button },
+    components: { IconButtonStory },
     setup () {
       return {
         widths: ['narrow', 'medium', 'wide'],
@@ -282,15 +283,14 @@ export const IconWidthMatrix: Story = {
     },
     template: `
         <div style="display: flex; gap: 16px; align-items: center;">
-            <M3Button
+            <IconButtonStory
                 v-for="width in widths"
                 :key="width"
                 :width="width"
-                :aria-label="label"
+                :label="label"
+                icon="favorite"
                 appearance="tonal"
-            >
-                <M3Icon name="favorite" />
-            </M3Button>
+            />
         </div>
     `,
   }),
@@ -305,8 +305,7 @@ export const IconToggleable: Story = {
   },
   render: (args: unknown, { globals }) => ({
     components: {
-      M3Icon,
-      M3Button,
+      IconButtonStory,
     },
 
     setup () {
@@ -320,15 +319,14 @@ export const IconToggleable: Story = {
     },
 
     template: `
-        <M3Button
+        <IconButtonStory
             v-bind="args"
             :selected="selected"
-            :aria-label="label"
+            :label="label"
+            icon="favorite"
             toggleable
             @click="selected = !selected"
-        >
-            <M3Icon name="favorite" />
-        </M3Button>
+        />
     `,
   }),
 }
@@ -337,8 +335,7 @@ export const IconToggleable: Story = {
 export const IconAppearanceMatrix: Story = {
   render: (_args, { globals }) => ({
     components: {
-      M3Icon,
-      M3Button,
+      IconButtonStory,
     },
 
     setup () {
@@ -351,26 +348,26 @@ export const IconAppearanceMatrix: Story = {
     template: `
         <div style="display: grid; gap: 16px;">
             <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-                <M3Button width="medium"
+                <IconButtonStory
                     v-for="appearance in appearances"
                     :key="appearance"
                     :appearance="appearance"
-                    :aria-label="text.favorite"
-                >
-                    <M3Icon name="favorite" />
-                </M3Button>
+                    :label="text.favorite"
+                    icon="favorite"
+                    width="medium"
+                />
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-                <M3Button width="medium"
+                <IconButtonStory
                     v-for="appearance in appearances"
                     :key="appearance + '-disabled'"
                     :appearance="appearance"
-                    :aria-label="text.favoriteDisabled"
+                    :label="text.favoriteDisabled"
+                    icon="favorite"
+                    width="medium"
                     disabled
-                >
-                    <M3Icon name="favorite" />
-                </M3Button>
+                />
             </div>
         </div>
     `,
