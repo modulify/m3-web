@@ -4,12 +4,12 @@ import type {
   AppBarScrollState,
 } from '../types/components/app-bar'
 
-export const getFlexibleAppBarHeight = (
+export const getAppBarExpandedHeight = (
   appearance: AppBarAppearance,
   subtitle: boolean,
   contentHeight: number
 ): number => {
-  const minimum = appearance === 'large-flexible'
+  const minimum = appearance === 'large'
     ? subtitle ? 152 : 120
     : subtitle ? 136 : 112
 
