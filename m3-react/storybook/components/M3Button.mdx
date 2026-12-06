@@ -2,6 +2,7 @@ import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
 
 import { M3Button } from '@/components/button'
 import { M3Icon } from '@/components/icon'
+import IconButtonExample from '../examples/button/IconButtonExample'
 import { Localized } from '../i18n'
 import * as M3ButtonStories from './M3Button.stories'
 
@@ -81,6 +82,8 @@ Leading icons help scanning when the metaphor is widely understood. Keep the tex
 
 Use `M3Button width="medium"` for compact, repeated actions whose icon is widely understood, such as toolbar controls or trailing row actions. The same button implementation supplies the icon geometry, state layer, ripple, and toggle behavior. When the action is consequential or the icon is ambiguous, prefer a button with a visible text label. Every icon-only button needs an accessible name such as `aria-label`.
 
+On the web, add a plain tooltip with the same action label. `aria-label` names the control for assistive technology; the tooltip makes its meaning visible on hover and keyboard focus. Compose `M3PlainTooltip` with the button and pass its element as `target`.
+
 Material 3 Expressive specifies `filled`, `tonal`, `outlined`, and `standard` icon buttons. The shared API also accepts `elevated` and `text`, but these are library extensions, not specified Material icon-button variants. Avoid them in Material-conformant UI. Select `rounding="square"` when that shape fits the layout. `size` determines the visible height (32, 40, 56, 96, or 136px), while `width` chooses `narrow`, `medium`, or `wide` proportions at that size. Selection reverses the resting corner shape; the icon changes from outline to filled when selected.
 
 ### Icon touch target
@@ -99,8 +102,8 @@ Use `toggleable` only for a persistent state such as a saved favorite. Keep `sel
 
 <Unstyled>
   <p className="d-flex gap-4">
-    <M3Button width="medium" aria-label="Mark as favorite"><M3Icon name="favorite" /></M3Button>
-    <M3Button width="medium" toggleable={true} selected={true} aria-label="Toggle favorite"><M3Icon name="favorite" /></M3Button>
+    <IconButtonExample width="medium" icon="favorite" label="Mark as favorite" />
+    <IconButtonExample width="medium" toggleable={true} selected={true} icon="favorite" label="Toggle favorite" />
   </p>
 </Unstyled>
 
@@ -224,6 +227,8 @@ export const EditButton = () => (
 
 Используйте `M3Button width="medium"` для компактных повторяющихся действий с понятной иконкой: например, на панели инструментов или в конце строки. Общая реализация кнопки задаёт геометрию, слой состояния, ripple и переключаемое состояние. Если действие важно или смысл иконки неочевиден, предпочтительна кнопка с видимой подписью. Кнопке только с иконкой обязательно нужно доступное имя, например `aria-label`.
 
+В веб-интерфейсе добавляйте обычную подсказку с тем же названием действия. `aria-label` задаёт доступное имя, а подсказка показывает его при наведении и фокусе с клавиатуры. Соедините `M3PlainTooltip` с кнопкой, передав её элемент в `target`.
+
 Material 3 Expressive описывает для иконочных кнопок `filled`, `tonal`, `outlined` и `standard`. Общий API позволяет также `elevated` и `text`, но это расширения библиотеки за пределами спецификации иконочных кнопок Material. Для интерфейса по Material их использовать не рекомендуется. `rounding="square"` задаёт альтернативную форму. `size` определяет видимую высоту (32, 40, 56, 96 или 136px), а `width` — пропорции `narrow`, `medium` или `wide` для выбранного размера. При выборе исходная форма скругления обращается, а иконка меняется с контурной на залитую.
 
 ### Область нажатия иконочной кнопки
@@ -242,8 +247,8 @@ Material 3 Expressive описывает для иконочных кнопок 
 
 <Unstyled>
   <p className="d-flex gap-4">
-    <M3Button width="medium" aria-label="Добавить в избранное"><M3Icon name="favorite" /></M3Button>
-    <M3Button width="medium" toggleable={true} selected={true} aria-label="Переключить избранное"><M3Icon name="favorite" /></M3Button>
+    <IconButtonExample width="medium" icon="favorite" label="Добавить в избранное" />
+    <IconButtonExample width="medium" toggleable={true} selected={true} icon="favorite" label="Переключить избранное" />
   </p>
 </Unstyled>
 
