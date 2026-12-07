@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{s as t,tt as n}from"./iframe-snjZrOQZ.js";function r(){let e=null,t=()=>{e!==null&&(cancelAnimationFrame(e),e=null)};return n(t),{request:n=>{t();let r=!1,i=requestAnimationFrame(t=>{r=!0,e=null,n(t)});r||(e=i)},cancel:t}}function i(){return(i=e((()=>{t()})))()}export{r as n,i as t};

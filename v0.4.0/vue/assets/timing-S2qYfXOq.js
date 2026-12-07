@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{s as t,tt as n}from"./iframe-snjZrOQZ.js";function r(e,t){let r=null,i=()=>{r!==null&&(clearTimeout(r),r=null)},a=(t,...n)=>{i(),r=setTimeout(()=>{r=null,e(...n)},t)};return n(i),{schedule:(...e)=>a(t,...e),scheduleWithDelay:a,cancel:i}}function i(){return(i=e((()=>{t()})))()}export{r as n,i as t};
