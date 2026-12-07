@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.4.0
+
+### ⚠ BREAKING CHANGE* **m3-vue:** Expressive app bar appearances were renamed
+* **m3-react:** Expressive app bar appearances were renamed
+* **m3-foundation:** Expressive app bar appearances were renamed
+* **m3-vue:** Navigation drawer appearance was removed
+* **m3-vue:** Navigation no longer accepts the drawer appearance or header slot.
+* **m3-react:** Navigation drawer appearance was removed
+* **m3-react:** Navigation no longer accepts the drawer appearance or Header slot.
+* **m3-foundation:** Navigation drawer appearance was removed
+* **m3-foundation:** The drawer appearance is no longer accepted by navigation types or styles.
+* **m3-vue:** Plain tooltip and rich tooltip modes were added
+* **m3-vue:** vM3PlaneTooltip was renamed to vM3PlainTooltip. M3RichTooltip now defaults to transient behavior; pass persistent for click-triggered behavior.
+* **m3-react:** Plain tooltip and rich tooltip modes were added
+* **m3-react:** M3RichTooltip now defaults to transient hover, focus, and hold behavior. Pass persistent for click-triggered behavior.
+* **m3-foundation:** Tooltip primitives were updated
+* **m3-foundation:** The .m3-plane-tooltip class was renamed to .m3-plain-tooltip.
+
+
+### Features
+
+* **m3-foundation:** Time picker primitives and styles were added ([153ddd1](https://github.com/modulify/m3-web/commit/153ddd11ddef0ada1720b93df125aaf84514b71f))
+* **m3-react:** Time picker and guides were added ([e134205](https://github.com/modulify/m3-web/commit/e13420512697ca5290e85e3d50ac6f39ea846432))
+* **m3-vue:** Time picker and guides were added ([e4755b1](https://github.com/modulify/m3-web/commit/e4755b1402a031a23ba89c34cfe97694d9afb9b5)), closes [#25]({{host}}/{{owner}}/{{repository}}/issues/{{id}})
+* **m3-foundation:** Loading indicator geometry and styles were added ([c44e6c4](https://github.com/modulify/m3-web/commit/c44e6c4590c2b0f6f462f80b3a92949c5c1fcbc8))
+* **m3-react:** Loading indicator and guides were added ([bbbb329](https://github.com/modulify/m3-web/commit/bbbb3293389962e6679ea55d3892ff7754d12331))
+* **m3-vue:** Loading indicator and guides were added ([a7b4582](https://github.com/modulify/m3-web/commit/a7b458292674da633049e7a401b8807634166935))
+* **m3-foundation:** FAB menu styles and types were added ([d12b87f](https://github.com/modulify/m3-web/commit/d12b87ff47e3ba1b1719673fd209f9e0720a4923))
+* **m3-react:** FAB menu and guides were added ([5c70769](https://github.com/modulify/m3-web/commit/5c707699535e4d18b97939c8fbaa4694116dc6dd))
+* **m3-vue:** FAB menu and guides were added ([bd7e5bc](https://github.com/modulify/m3-web/commit/bd7e5bc6be1399db45e7a15a2c15bfcdb11d9467))
+* **m3-foundation:** Tooltip primitives were updated ([fdaa4bd](https://github.com/modulify/m3-web/commit/fdaa4bd7bf16cbf9590580cbb7cfe946ed4afca2))
+* **m3-react:** Plain tooltip and rich tooltip modes were added ([f689683](https://github.com/modulify/m3-web/commit/f689683ba5d2cb6fbec3bcc461ee22813ebc0e6b))
+* **m3-vue:** Plain tooltip and rich tooltip modes were added ([cfab148](https://github.com/modulify/m3-web/commit/cfab148d3e2d7cfd92bafd14a0fb864dd04cc2b1))
+* **m3-foundation:** Expressive slider styles were added ([70ef192](https://github.com/modulify/m3-web/commit/70ef192f259aa44dbe6c0f02f79835ab0238b79f))
+* **m3-react:** Expressive slider modes and guides were added ([539b803](https://github.com/modulify/m3-web/commit/539b80376dc0c420ccb626e51b5d28defb675e1b))
+* **m3-vue:** Expressive slider modes and guides were added ([de09aee](https://github.com/modulify/m3-web/commit/de09aee0d4c64052c5893b6a8528535ea2686aaf))
+
+### Bug Fixes
+
+* Storybook development servers were exposed to the host ([0f2403b](https://github.com/modulify/m3-web/commit/0f2403b98ea872958b7516e13be661be05cc656a))
+* **m3-foundation:** Slider touch dragging was isolated ([52800f6](https://github.com/modulify/m3-web/commit/52800f62e4f5d22ad74fdf3bf5f171f1c0354b56))
+* **m3-react:** Slider touch handling was hardened ([894a53a](https://github.com/modulify/m3-web/commit/894a53ac00727092f268dab201a1717853f244a3))
+* **m3-vue:** Slider touch handling was hardened ([7133101](https://github.com/modulify/m3-web/commit/7133101974d48513beabb3939b3d87fb1f0d3d4a))
+* **m3-foundation:** Expressive menu rounding and spacing were aligned ([beb1feb](https://github.com/modulify/m3-web/commit/beb1feb2b9c70415a108d5d5dc4fe846d14fe3eb))
+* **m3-react:** Initial Popper display was restored ([49bf58d](https://github.com/modulify/m3-web/commit/49bf58d113a557dd374727638d120b0d3b002560))
+* **m3-react:** Toolbar toggle states and tooltips were corrected ([f856dfe](https://github.com/modulify/m3-web/commit/f856dfe8fe5656ad79914b61fa0abdd66084cc9a))
+* **m3-vue:** Toolbar toggle states and tooltips were corrected ([7e21bc6](https://github.com/modulify/m3-web/commit/7e21bc647689e1a441cd14c6f8eb36f8764e3cf8))
+
 ## 0.3.2
 
 ### Bug Fixes
