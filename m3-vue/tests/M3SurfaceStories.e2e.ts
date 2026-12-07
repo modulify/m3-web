@@ -146,6 +146,7 @@ describe('m3-vue/surface stories e2e', () => {
 
     await waitFor(() => {
       expect(document.querySelector('[data-testid="surface-morph-sheet"][data-panel-mode="docked"]')).not.toBeNull()
+      expect(document.querySelector('.m3-navigation_rail-expanded:not(.m3-navigation_modal)')).not.toBeNull()
     })
 
     const root = query<HTMLElement>('[data-testid="surface-morph-root"]')
